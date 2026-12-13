@@ -448,6 +448,26 @@ def run_all_tests() -> int:
             and "Carimbo / Visto" not in pdf_server_txt,
         )
 
+        # TC-28: Ausência de '30 dias', presença de Turno A/B, nota WhatsApp e aviso de Pré-Inscrição (Janeiro de 2027)
+        files_no_30_dias = [
+            p.relative_to(ROOT).as_posix()
+            for p in code_files_to_scan
+            if p.exists() and "30 dias" in p.read_text(encoding="utf-8").lower()
+        ]
+        fe_html = (ROOT / "frontend" / "index.html").read_text(encoding="utf-8")
+        tr.check(
+            "TC-28: Zero menções a '30 dias', Turno A/B configurados, nota WhatsApp e aviso Pré-Inscrição Janeiro 2027",
+            len(files_no_30_dias) == 0
+            and "Por mês" in cfg_txt
+            and "Turno A" in cfg_txt
+            and "Turno B" in cfg_txt
+            and "WhatsApp" in fe_html
+            and "Janeiro de 2027" in fe_html
+            and "Janeiro de 2027" in pdf_client_txt
+            and "Janeiro de 2027" in pdf_server_txt,
+            f"files_with_30_dias={files_no_30_dias}",
+        )
+
     finally:
         # Regra: Não deixar dados fictícios persistidos
         if dev_server.DB_PATH.exists():

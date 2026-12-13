@@ -26,8 +26,8 @@ Garantir que o Portal Público (`frontend/`) e o Painel do Administrador (`admin
 
 ## Instruções de Execução
 1. Utilizar Google Fonts (`Merriweather` ou `Playfair Display` para títulos institucionais + `Inter` ou `Plus Jakarta Sans` para leitura limpa em formulários e tabelas).
-2. Desenhar os horários (Opção A: Meio da semana 18h00–20h00; Opção B: Final de semana Sábados 08h00) como **cards seleccionáveis interactivos** com feedback visual imediato (borda dourada/azul, ícone de selecção e `aria-checked`).
-3. Garantir áreas de toque mínimas de `44x44px` em botões, inputs e cards para utilização confortável em telemóveis Android/iOS.
+2. Desenhar os turnos (`Turno A: 2.ª, 4.ª e 6.ª Feiras 18h00–20h00`; `Turno B: Sábados 08h00–12h00`) com badges largos e legíveis (`TURNO A` / `TURNO B`, sem espremer texto dentro de quadrados estreitos) e como **cards seleccionáveis interactivos** no formulário.
+3. Garantir alinhamento horizontal rigoroso entre cartões lado a lado (`h-full flex flex-col`, textos concisos sem quebras desalinhadas) e áreas de toque mínimas de `44x44px`.
 4. Apresentar ecrã/cartão de sucesso claro com destaque ao número `TEO-YYYY-NNNN`, botões de Download PDF, Imprimir e Confirmar via WhatsApp (`+258 84 360 8914`).
 
 ## Regras Técnicas

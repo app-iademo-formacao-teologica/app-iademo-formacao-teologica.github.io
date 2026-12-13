@@ -21,11 +21,13 @@ Construir e manter `frontend/index.html`, `frontend/css/styles.css` e `frontend/
    - **Departamento:** `Departamento de Formação e Estudos`
    - **Escola:** `Escola Bíblica Salvação de Cristo`
    - **Direcção:** Director Geral *Anselmo Mandlate*, Director Adjunto *Francisco Guluja*, Coordenador *Henrique Mavinga*, Secretário Geral *Lázar Muchanga*.
-2. Renderizar os 2 cursos oficiais (`Ensino Básico` e `Ensino Médio`), seus requisitos (`Até 9.ª Classe` vs `9.ª Classe`), taxas regulamentares (`200,00 MT / 100,00 MT` e `400,00 MT / 300,00 MT`), durações por período, e o **Currículo Escolar Completo (2027–2029)** por abas interactivas.
-3. Renderizar os 2 períodos oficiais em cards seleccionáveis:
-   - `2.ª, 4.ª e 6.ª Feiras (18h00 às 20h00)` (Básico: 3 Anos | Médio: 2 Anos);
-   - `Sábados (08h00 às 12h00)` (Básico: 4 Anos | Médio: 3 Anos).
-4. Exibir no formulário um resumo dinâmico imediato (Duração, Regime Modular, Taxa de Inscrição e Mensalidade) conforme o curso e período seleccionados.
+2. Renderizar os 2 cursos oficiais (`Ensino Básico` e `Ensino Médio`) com **alinhamento horizontal simétrico** entre ambos os cartões (badges concisos numa única linha, descrições alinhadas e caixa de taxas alinhada), requisitos (`Até 9.ª Classe` vs `Mín. 9.ª Classe`), taxas regulamentares (`200,00 MT / 100,00 MT` e `400,00 MT / 300,00 MT`), durações por turno e o **Currículo Escolar Completo (2027–2029)** indicando `Por mês` (nunca `30 dias`).
+3. Renderizar os 2 turnos oficiais (`Turno A` e `Turno B`) em caixas bem dimensionadas sem quebra órfã de texto:
+   - `Turno A`: `2.ª, 4.ª e 6.ª Feiras (18h00 – 20h00)` (`Básico: 3 Anos • Médio: 2 Anos`);
+   - `Turno B`: `Sábados (08h00 – 12h00)` (`Básico: 4 Anos • Médio: 3 Anos`).
+4. No formulário:
+   - Incluir nota junto ao campo de telefone recomendando indicar **de preferência um número com WhatsApp**;
+   - Apresentar de forma clara e destacada a **Nota Importante de Pré-Inscrição**: *este formulário destina-se à pré-inscrição; ainda não é possível efectuar pagamentos a partir desta plataforma; os dias de pagamento dos cursos inscritos serão anunciados em Janeiro de 2027*.
 
 ## Instruções de Execução
 1. Manter HTML5 semântico e `textContent` para prevenção de XSS.

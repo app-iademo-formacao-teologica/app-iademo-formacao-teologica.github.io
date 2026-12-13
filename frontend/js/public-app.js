@@ -64,13 +64,13 @@
     var isOpen = window.IADEMO.RegistrationController.isRegistrationWindowOpen(cfg);
     if (!isOpen) {
       el('heroStatusDot').className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
-      el('heroCycleBadge').textContent = 'Inscrições Encerradas • ' + deptName;
+      el('heroCycleBadge').textContent = 'Pré-Inscrições Encerradas • ' + deptName;
       el('registrationFormCard').classList.add('hidden');
       el('closedRegistrationsMessage').textContent = cfg.inscricoes.mensagemEncerramento;
       el('closedRegistrationsCard').classList.remove('hidden');
     } else {
       el('heroStatusDot').className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-      el('heroCycleBadge').textContent = 'Inscrições Abertas • ' + deptName;
+      el('heroCycleBadge').textContent = 'Pré-Inscrições Abertas • ' + deptName;
       el('closedRegistrationsCard').classList.add('hidden');
       if (!state.lastConfirmedRegistration) {
         el('registrationFormCard').classList.remove('hidden');
@@ -118,33 +118,32 @@
       select.appendChild(opt);
 
       var card = document.createElement('article');
-      card.className = 'bg-white rounded-2xl border-2 border-slate-200/90 hover:border-gold-500 p-6 sm:p-8 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between';
-
-      var top = document.createElement('div');
-      top.className = 'space-y-4';
+      card.className = 'h-full bg-white rounded-2xl border-2 border-slate-200/90 hover:border-gold-500 p-6 sm:p-8 shadow-sm hover:shadow-lg transition-all flex flex-col';
 
       var headRow = document.createElement('div');
-      headRow.className = 'flex items-center justify-between gap-2 flex-wrap';
+      headRow.className = 'flex items-center justify-between gap-2';
       var cat = document.createElement('span');
-      cat.className = 'inline-block px-3 py-1 rounded-full bg-gold-50 text-gold-600 border border-gold-100 text-xs font-bold';
+      cat.className = 'inline-flex items-center px-3 py-1 rounded-full bg-gold-50 text-gold-600 border border-gold-100 text-xs font-bold whitespace-nowrap';
       cat.textContent = curso.categoria || 'Formação Modular';
       var reqBadge = document.createElement('span');
-      reqBadge.className = 'inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold';
+      reqBadge.className = 'inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold whitespace-nowrap';
       reqBadge.textContent = 'Requisito: ' + (curso.requisito || 'Consultar');
       headRow.appendChild(cat);
       headRow.appendChild(reqBadge);
 
       var title = document.createElement('h3');
-      title.className = 'font-institutional text-2xl font-bold text-navy-900';
+      title.className = 'font-institutional text-2xl font-bold text-navy-900 mt-4';
       title.textContent = curso.nome;
 
       var desc = document.createElement('p');
-      desc.className = 'text-sm text-slate-600 leading-relaxed';
+      desc.className = 'text-sm text-slate-600 leading-relaxed mt-3 md:min-h-[4.25rem]';
       desc.textContent = curso.resumo || '';
 
-      // Caixa de Taxas e Durações
+      // Caixa de Taxas e Durações alinhada na base da área de conteúdo
       var specs = document.createElement('div');
-      specs.className = 'rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2.5 text-xs sm:text-sm';
+      specs.className = 'mt-auto pt-4';
+      var specsInner = document.createElement('div');
+      specsInner.className = 'rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2.5 text-xs sm:text-sm';
 
       var feeRow = document.createElement('div');
       feeRow.className = 'grid grid-cols-2 gap-3 pb-2.5 border-b border-slate-200';
@@ -174,23 +173,19 @@
 
       var durLine = document.createElement('p');
       durLine.className = 'text-xs text-slate-700';
-      durLine.textContent = '• Duração: ' + (curso.duracaoResumo || 'Conforme período');
+      durLine.textContent = '• Duração: ' + (curso.duracaoResumo || 'Conforme turno');
 
       var modLine = document.createElement('p');
       modLine.className = 'text-xs text-slate-700';
-      modLine.textContent = '• Regime: ' + (curso.tipoEnsino || 'Modular (1 módulo por mês)');
+      modLine.textContent = '• Regime: ' + (curso.tipoEnsino || 'Modular (1 disciplina por mês)');
 
-      specs.appendChild(feeRow);
-      specs.appendChild(durLine);
-      specs.appendChild(modLine);
-
-      top.appendChild(headRow);
-      top.appendChild(title);
-      top.appendChild(desc);
-      top.appendChild(specs);
+      specsInner.appendChild(feeRow);
+      specsInner.appendChild(durLine);
+      specsInner.appendChild(modLine);
+      specs.appendChild(specsInner);
 
       var bottom = document.createElement('div');
-      bottom.className = 'pt-6 mt-6 border-t border-slate-100 flex items-center justify-between gap-3';
+      bottom.className = 'pt-5 mt-5 border-t border-slate-100 flex items-center justify-between gap-3';
 
       var currBtn = document.createElement('button');
       currBtn.type = 'button';
@@ -207,8 +202,8 @@
 
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold transition-colors';
-      btn.textContent = 'Inscrever no ' + curso.nome + ' →';
+      btn.className = 'px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap';
+      btn.textContent = 'Pré-Inscrever no ' + curso.nome + ' →';
       btn.addEventListener('click', function () {
         select.value = curso.nome;
         clearFieldError('curso');
@@ -220,7 +215,10 @@
       bottom.appendChild(currBtn);
       bottom.appendChild(btn);
 
-      card.appendChild(top);
+      card.appendChild(headRow);
+      card.appendChild(title);
+      card.appendChild(desc);
+      card.appendChild(specs);
       card.appendChild(bottom);
       grid.appendChild(card);
     });
@@ -271,24 +269,23 @@
         var row = document.createElement('div');
         var isBreak = m.tipo === 'ferias';
         var isGrad = m.tipo === 'graduacao';
-        row.className = 'px-4 py-2.5 flex items-center justify-between gap-2 ' +
+        row.className = 'px-4 py-2.5 grid grid-cols-[4.8rem_1fr_auto] items-center gap-2 ' +
           (isBreak ? 'bg-slate-100/80 text-slate-400 italic' : (isGrad ? 'bg-gold-50 font-bold text-navy-900' : 'bg-white text-slate-800'));
 
-        var left = document.createElement('div');
-        left.className = 'min-w-0';
         var monthSpan = document.createElement('span');
-        monthSpan.className = 'font-bold inline-block w-20 text-navy-900 ' + (isBreak ? '!text-slate-400' : '');
+        monthSpan.className = 'font-bold text-navy-900 truncate ' + (isBreak ? '!text-slate-400' : '');
         monthSpan.textContent = m.periodo;
+
         var subjSpan = document.createElement('span');
+        subjSpan.className = 'leading-snug';
         subjSpan.textContent = m.disciplina;
-        left.appendChild(monthSpan);
-        left.appendChild(subjSpan);
 
         var durBadge = document.createElement('span');
-        durBadge.className = 'text-[11px] text-slate-500 shrink-0';
+        durBadge.className = 'text-[11px] font-medium text-slate-500 whitespace-nowrap text-right';
         durBadge.textContent = m.duracao;
 
-        row.appendChild(left);
+        row.appendChild(monthSpan);
+        row.appendChild(subjSpan);
         row.appendChild(durBadge);
         list.appendChild(row);
       });
@@ -325,21 +322,23 @@
     cardsWrap.innerHTML = '';
 
     (cfg.horarios || []).forEach(function (h, idx) {
+      var turnoTagText = h.turnoLabel || ('Turno ' + String.fromCharCode(65 + idx));
       if (showcase) {
         var infoCard = document.createElement('div');
-        infoCard.className = 'rounded-2xl border border-slate-200 bg-slate-50/70 p-6 flex items-start gap-4';
+        infoCard.className = 'h-full rounded-2xl border border-slate-200 bg-slate-50/70 p-6 flex items-center gap-4 shadow-sm';
         var badge = document.createElement('div');
-        badge.className = 'w-12 h-12 rounded-xl bg-navy-900 text-gold-400 font-extrabold flex items-center justify-center shrink-0 text-sm';
-        badge.textContent = idx === 0 ? 'PER. A' : 'PER. B';
+        badge.className = 'px-3.5 py-2.5 rounded-xl bg-navy-900 text-gold-400 font-extrabold flex items-center justify-center shrink-0 text-xs uppercase tracking-wider whitespace-nowrap shadow-sm';
+        badge.textContent = turnoTagText;
         var txtWrap = document.createElement('div');
+        txtWrap.className = 'min-w-0';
         var hTitle = document.createElement('h3');
-        hTitle.className = 'font-bold text-lg text-navy-900';
+        hTitle.className = 'font-bold text-lg text-navy-900 leading-tight';
         hTitle.textContent = h.titulo;
         var hPeriod = document.createElement('p');
         hPeriod.className = 'text-gold-600 font-bold text-sm mt-0.5';
         hPeriod.textContent = h.periodo;
         var hDet = document.createElement('p');
-        hDet.className = 'text-slate-600 text-xs sm:text-sm mt-1';
+        hDet.className = 'text-slate-600 text-xs sm:text-sm mt-1 font-medium';
         hDet.textContent = h.detalhe || '';
         txtWrap.appendChild(hTitle);
         txtWrap.appendChild(hPeriod);
@@ -354,21 +353,21 @@
       cardBtn.setAttribute('aria-checked', hiddenInput.value === h.valor ? 'true' : 'false');
       cardBtn.setAttribute('tabindex', '0');
       cardBtn.dataset.scheduleValue = h.valor;
-      cardBtn.className = 'selectable-card rounded-xl border-2 border-slate-200 bg-slate-50/60 p-4 flex items-start justify-between gap-3' +
+      cardBtn.className = 'h-full selectable-card rounded-xl border-2 border-slate-200 bg-slate-50/60 p-4 flex items-start justify-between gap-3' +
         (hiddenInput.value === h.valor ? ' is-selected' : '');
 
       var left = document.createElement('div');
       var optTag = document.createElement('span');
-      optTag.className = 'text-[11px] font-extrabold uppercase tracking-wider text-gold-600';
-      optTag.textContent = 'Período ' + String.fromCharCode(65 + idx);
+      optTag.className = 'inline-block px-2 py-0.5 rounded-md bg-navy-900 text-gold-400 text-[11px] font-extrabold uppercase tracking-wider';
+      optTag.textContent = turnoTagText;
       var cTitle = document.createElement('p');
-      cTitle.className = 'font-bold text-navy-900 text-base mt-0.5';
+      cTitle.className = 'font-bold text-navy-900 text-base mt-1.5';
       cTitle.textContent = h.titulo;
       var cTime = document.createElement('p');
       cTime.className = 'text-sm text-slate-700 font-semibold mt-0.5';
       cTime.textContent = h.periodo;
       var cSub = document.createElement('p');
-      cSub.className = 'text-[11px] text-slate-500 mt-1';
+      cSub.className = 'text-[11px] text-slate-500 mt-1 font-medium';
       cSub.textContent = h.detalhe || '';
       left.appendChild(optTag);
       left.appendChild(cTitle);
@@ -500,7 +499,7 @@
     if (!btn) return;
     btn.disabled = busy;
     if (spinner) spinner.classList.toggle('hidden', !busy);
-    if (txt) txt.textContent = busy ? 'A REGISTAR INSCRIÇÃO...' : 'CONFIRMAR INSCRIÇÃO';
+    if (txt) txt.textContent = busy ? 'A REGISTAR PRÉ-INSCRIÇÃO...' : 'CONFIRMAR PRÉ-INSCRIÇÃO';
   }
 
   function collectFormData() {
@@ -600,6 +599,18 @@
         }
       });
     });
+
+    // Se o autopreenchimento do browser colocar +258 dentro do input (visto que já existe o prefixo +258 à esquerda), limpar visualmente os 9 dígitos nacionais
+    var telInput = el('telefone');
+    if (telInput) {
+      telInput.addEventListener('blur', function () {
+        var norm = window.IADEMO.Validators.normalizeMozPhone(telInput.value);
+        if (norm) {
+          var local = norm.slice(4);
+          telInput.value = local.slice(0, 2) + ' ' + local.slice(2, 5) + ' ' + local.slice(5);
+        }
+      });
+    }
 
     var form = el('registrationForm');
     if (form) {

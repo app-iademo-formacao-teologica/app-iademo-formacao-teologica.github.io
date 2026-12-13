@@ -44,19 +44,19 @@
       : {};
 
     var lines = [
-      '*COMPROVATIVO DE INSCRIÇÃO — ' + sigla + '*',
+      '*COMPROVATIVO DE PRÉ-INSCRIÇÃO — ' + sigla + '*',
       '*Escola Bíblica Salvação de Cristo*',
       'Departamento de Formação e Estudos',
       '----------------------------------',
-      '*N.º de Inscrição:* ' + (r.idInscricao || ''),
+      '*N.º de Registo:* ' + (r.idInscricao || ''),
       '*Candidato(a):* ' + (r.nomeCompleto || ''),
       '*Nível / Curso:* ' + (r.curso || ''),
-      '*Período:* ' + (r.horario || ''),
-      meta.duracao ? ('*Duração:* ' + meta.duracao + ' (Regime Modular)') : '',
-      meta.taxaInscricao ? ('*Taxa de Inscrição:* ' + meta.taxaInscricao + ' | *Mensalidade:* ' + meta.mensalidade) : '',
+      '*Turno / Horário:* ' + (r.horario || ''),
+      meta.duracao ? ('*Duração:* ' + meta.duracao + ' (1 disciplina por mês)') : '',
+      meta.taxaInscricao ? ('*Taxas de Referência:* Inscrição ' + meta.taxaInscricao + ' | Mensalidade ' + meta.mensalidade) : '',
       '*Estado:* ' + (r.estadoInscricao || 'INSCRIÇÃO REGISTADA'),
       '----------------------------------',
-      'Envio os dados da minha inscrição registada na plataforma oficial.'
+      'Envio os dados da minha pré-inscrição online, aguardando o anúncio dos dias de pagamento em Janeiro de 2027.'
     ].filter(Boolean);
 
     return buildWaLink(phone, lines.join('\n'));

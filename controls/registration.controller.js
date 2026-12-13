@@ -73,10 +73,10 @@
               nome: item.trim(),
               categoria: 'Escola Bíblica Salvação de Cristo',
               requisito: 'Conforme regulamento',
-              tipoEnsino: 'Modular (1 módulo de 30 dias por mês)',
+              tipoEnsino: 'Modular (1 disciplina por mês)',
               taxaInscricao: 'Consultar Secretaria',
               mensalidade: 'Consultar Secretaria',
-              duracaoResumo: 'Conforme período seleccionado',
+              duracaoResumo: 'Conforme turno seleccionado',
               resumo: 'Curso integrante do plano formativo da Escola Bíblica Salvação de Cristo (IADEMO).',
               nivelRecomendado: 'Aberto a candidatos elegíveis',
               curriculo: []
@@ -103,10 +103,11 @@
             if (byVal[text.toLowerCase()]) return byVal[text.toLowerCase()];
             var matchParen = text.match(/^([^(]+)\(([^)]+)\)$/);
             return {
-              codigo: 'OPCAO_' + String.fromCharCode(65 + idx),
-              titulo: matchParen ? matchParen[1].trim() : 'Opção ' + (idx + 1),
+              codigo: 'TURNO_' + String.fromCharCode(65 + idx),
+              turnoLabel: 'Turno ' + String.fromCharCode(65 + idx),
+              titulo: matchParen ? matchParen[1].trim() : 'Turno ' + String.fromCharCode(65 + idx),
               periodo: matchParen ? matchParen[2].trim() : text,
-              detalhe: 'Regime Modular Mensal',
+              detalhe: 'Regime Modular (1 disciplina por mês)',
               valor: text
             };
           }

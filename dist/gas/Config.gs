@@ -39,7 +39,7 @@ const APP_CONSTANTS = {
     CURSOS_DISPONIVEIS: 'Ensino Básico | Ensino Médio',
     CLASSES_DISPONIVEIS: 'Até 8.ª Classe | 9.ª Classe | 10.ª a 12.ª Classe | Ensino Técnico / Médio | Ensino Superior | Outro (Obreiro / Formação Eclesiástica)',
     HORARIOS_DISPONIVEIS: '2.ª, 4.ª e 6.ª Feiras (18h00 – 20h00) | Sábados (08h00 – 12h00)',
-    TEXTO_CONFIRMACAO: 'A sua inscrição na Escola Bíblica Salvação de Cristo foi registada com sucesso. A regularização da taxa regulamentar de inscrição e confirmação de turma decorre junto da Secretaria Geral. Conserve este comprovativo digital ou impresso.'
+    TEXTO_CONFIRMACAO: 'A sua pré-inscrição na Escola Bíblica Salvação de Cristo foi registada com sucesso. Ainda não são efectuados pagamentos nesta plataforma; os dias de pagamento dos cursos inscritos serão anunciados em Janeiro de 2027.'
   }
 };
 
@@ -68,9 +68,9 @@ function resolveCourseMetaServer_(cursoNome, horarioValor) {
 
   if (c.indexOf('médio') !== -1 || c.indexOf('medio') !== -1) {
     return {
-      requisito: '9.ª Classe concluída (ou superior)',
+      requisito: 'Mín. 9.ª Classe',
       duracao: isSabado ? '3 Anos' : '2 Anos',
-      tipoEnsino: 'Modular (1 módulo de 30 dias/mês)',
+      tipoEnsino: 'Modular (1 disciplina por mês)',
       taxaInscricao: '400,00 MT',
       mensalidade: '300,00 MT'
     };
@@ -79,7 +79,7 @@ function resolveCourseMetaServer_(cursoNome, horarioValor) {
   return {
     requisito: 'Até 9.ª Classe',
     duracao: isSabado ? '4 Anos' : '3 Anos',
-    tipoEnsino: 'Modular (1 módulo de 30 dias/mês)',
+    tipoEnsino: 'Modular (1 disciplina por mês)',
     taxaInscricao: '200,00 MT',
     mensalidade: '100,00 MT'
   };

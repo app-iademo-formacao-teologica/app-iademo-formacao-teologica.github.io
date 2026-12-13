@@ -80,8 +80,8 @@ function buildReceiptHtmlServer_(r, cfg) {
     '<div class="top-bar"></div>' +
     '<table style="width:100%;border-collapse:collapse;"><tr>' +
     '<td style="vertical-align:top;">' +
-    '<div class="kicker">Documento Oficial de Inscrição • ' + sigla + '</div>' +
-    '<div class="doc-title">Comprovativo de Inscrição</div>' +
+    '<div class="kicker">Documento Oficial de Pré-Inscrição • ' + sigla + '</div>' +
+    '<div class="doc-title">Comprovativo de Pré-Inscrição</div>' +
     '<table class="meta-table">' +
     '<tr><td style="color:#64748b;">Número do recibo</td><td><strong>' + escapeHtml_(r.idInscricao) + '</strong></td></tr>' +
     '<tr><td style="color:#64748b;">Data de emissão</td><td>' + escapeHtml_(r.dataInscricao) + '</td></tr>' +
@@ -111,7 +111,7 @@ function buildReceiptHtmlServer_(r, cfg) {
     '<th>Descrição do Nível &amp; Regime Lectivo</th><th>Duração</th><th class="num">Mensalidade</th><th class="num">Taxa Inscrição</th>' +
     '</tr></thead><tbody><tr>' +
     '<td><strong>' + escapeHtml_(r.curso) + ' — ' + nomeEscola + '</strong><br>' +
-    '<span style="color:#334155;">Período: ' + escapeHtml_(r.horario) + '</span><br>' +
+    '<span style="color:#334155;">Turno / Horário: ' + escapeHtml_(r.horario) + '</span><br>' +
     '<span style="color:#64748b;font-size:10px;">' + escapeHtml_(meta.tipoEnsino) + ' • Requisito: ' + escapeHtml_(meta.requisito) + '</span></td>' +
     '<td><strong>' + escapeHtml_(meta.duracao) + '</strong></td>' +
     '<td class="num">' + escapeHtml_(meta.mensalidade) + '</td>' +
@@ -120,12 +120,12 @@ function buildReceiptHtmlServer_(r, cfg) {
     '<div class="sum-wrap"><table class="sum-tbl">' +
     '<tr><td style="color:#64748b;">Taxa regulamentar de inscrição</td><td class="num">' + escapeHtml_(meta.taxaInscricao) + '</td></tr>' +
     '<tr><td style="color:#64748b;">Propina mensal de referência</td><td class="num">' + escapeHtml_(meta.mensalidade) + ' / mês</td></tr>' +
-    '<tr class="sum-tot"><td>Valor da Inscrição</td><td class="num">' + escapeHtml_(meta.taxaInscricao) + '</td></tr>' +
+    '<tr class="sum-tot"><td>Taxa de Inscrição (Jan/2027)</td><td class="num">' + escapeHtml_(meta.taxaInscricao) + '</td></tr>' +
     '</table></div>' +
-    '<div class="terms"><strong style="color:#0f2942;">CONDIÇÕES ACADÉMICAS &amp; INFORMAÇÕES DA SECRETARIA GERAL</strong><br>' +
-    '1. A sua inscrição foi registada oficialmente na ' + nomeEscola + ' (' + sigla + ').<br>' +
-    '2. Regime Modular: 1 módulo de 30 dias por mês (Fevereiro a Outubro), Férias em Julho e Dezembro e Graduações em Novembro.<br>' +
-    '3. Este comprovativo digital possui logotipo oficial e assinatura digital da Secretaria Geral, dispensando carimbo físico.</div>' +
+    '<div class="terms"><strong style="color:#0f2942;">NOTA IMPORTANTE — PRÉ-INSCRIÇÃO &amp; PAGAMENTOS (JANEIRO DE 2027)</strong><br>' +
+    '1. Este comprovativo confirma a sua pré-inscrição na ' + nomeEscola + ' (' + sigla + ').<br>' +
+    '2. Ainda não são realizados pagamentos nesta plataforma; em Janeiro de 2027 serão anunciados os dias de pagamento dos cursos inscritos.<br>' +
+    '3. Regime Modular (1 disciplina por mês, Fevereiro a Outubro; Férias em Julho/Dezembro; Graduações em Novembro). Dispensa carimbo físico.</div>' +
     '<table style="width:100%;border-collapse:collapse;margin-top:26px;"><tr>' +
     '<td style="width:48%;vertical-align:bottom;"><div class="verify">' +
     '<strong style="color:#0f2942;">VERIFICAÇÃO ELECTRÓNICA OFICIAL</strong><br>' +

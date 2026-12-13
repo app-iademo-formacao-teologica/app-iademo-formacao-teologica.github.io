@@ -27,7 +27,7 @@
       whatsappFormatado: '+258 84 360 8914',
       emailInstitucionalPublico: '',
       localizacao: 'Secretaria da Escola Bíblica Salvação de Cristo • Departamento de Formação e Estudos — IADEMO (Moçambique)',
-      atendimentoHorario: '2.ª, 4.ª e 6.ª Feiras (18h00 – 20h00) | Sábados (08h00 – 12h00)',
+      atendimentoHorario: 'Turno A: 2.ª, 4.ª e 6.ª Feiras (18h00 – 20h00) | Turno B: Sábados (08h00 – 12h00)',
       direccao: [
         { cargo: 'Director Geral', nome: 'Anselmo Mandlate', orgao: 'Direcção da Escola' },
         { cargo: 'Director Adjunto', nome: 'Francisco Guluja', orgao: 'Direcção da Escola' },
@@ -45,12 +45,13 @@
       abertas: true,
       dataInicio: '',
       dataFim: '',
-      mensagemEncerramento: 'As inscrições para a Escola Bíblica Salvação de Cristo (IADEMO) encontram-se encerradas no momento. Para informações sobre a abertura do próximo ciclo, contacte a Secretaria Geral pelo WhatsApp +258 84 360 8914.',
+      avisoPreInscricao: 'Este formulário destina-se à pré-inscrição online. Ainda não é possível efectuar pagamentos a partir desta plataforma — os dias de pagamento dos cursos inscritos serão anunciados em Janeiro de 2027.',
+      mensagemEncerramento: 'As pré-inscrições para a Escola Bíblica Salvação de Cristo (IADEMO) encontram-se encerradas no momento. Para informações sobre o próximo ciclo, contacte a Secretaria Geral pelo WhatsApp +258 84 360 8914.',
       permitirMultiplosHorarios: false,
       textoConfirmacaoRodape: [
-        'A sua inscrição na Escola Bíblica Salvação de Cristo foi registada com sucesso.',
-        'A regularização da taxa regulamentar de inscrição e confirmação de turma decorre junto da Secretaria Geral.',
-        'Conserve este comprovativo digital ou impresso para apresentação sempre que solicitado.'
+        'A sua pré-inscrição na Escola Bíblica Salvação de Cristo foi registada com sucesso.',
+        'Ainda não são efectuados pagamentos nesta plataforma; os dias de pagamento dos cursos inscritos serão anunciados em Janeiro de 2027.',
+        'Conserve este comprovativo digital ou impresso para apresentação na Secretaria Geral sempre que solicitado.'
       ]
     },
 
@@ -58,67 +59,67 @@
       {
         id: 'ensino-basico',
         nome: 'Ensino Básico',
-        categoria: 'Nível 01 • Formação Modular',
+        categoria: 'Nível 01 • Modular',
         requisito: 'Até 9.ª Classe',
-        tipoEnsino: 'Modular (1 módulo de 30 dias por mês)',
+        tipoEnsino: 'Modular (1 disciplina por mês)',
         taxaInscricao: '200,00 MT',
         taxaInscricaoValor: 200,
         mensalidade: '100,00 MT',
         mensalidadeValor: 100,
-        duracaoResumo: '3 Anos (2.ª, 4.ª e 6.ª Feiras) • 4 Anos (Sábados)',
+        duracaoResumo: '3 Anos (Turno A: 2.ª, 4.ª e 6.ª) • 4 Anos (Turno B: Sábados)',
         duracaoPorHorario: {
           '2.ª, 4.ª e 6.ª Feiras (18h00 – 20h00)': '3 Anos',
           'Sábados (08h00 – 12h00)': '4 Anos'
         },
-        resumo: 'Formação bíblica e doutrinária completa em regime modular mensal (27 disciplinas distribuídas de Fevereiro a Outubro, com férias em Julho/Dezembro e graduação em Novembro).',
+        resumo: 'Formação bíblica e doutrinária completa com 1 disciplina por mês (27 disciplinas de Fevereiro a Outubro, férias em Julho/Dezembro e graduação em Novembro).',
         nivelRecomendado: 'Requisito: Até 9.ª Classe',
         curriculo: [
           {
             ano: '1.º Ano (2027)',
             modulos: [
-              { ord: 1, periodo: 'Fevereiro', disciplina: 'Bibliologia', duracao: '30 dias' },
-              { ord: 2, periodo: 'Março', disciplina: 'Doutrina do Pecado / Conversão e Salvação', duracao: '30 dias' },
-              { ord: 3, periodo: 'Abril', disciplina: 'Panorama do A.T.', duracao: '30 dias' },
-              { ord: 4, periodo: 'Maio', disciplina: 'Panorama do N.T.', duracao: '30 dias' },
-              { ord: 5, periodo: 'Junho', disciplina: 'Regras de Interpretação Bíblica', duracao: '30 dias' },
-              { ord: 6, periodo: 'Julho', disciplina: 'Férias', duracao: '30 dias', tipo: 'ferias' },
-              { ord: 7, periodo: 'Agosto', disciplina: 'Epístolas Gerais', duracao: '30 dias' },
-              { ord: 8, periodo: 'Setembro', disciplina: 'Infância e Viagens de Paulo', duracao: '30 dias' },
-              { ord: 9, periodo: 'Outubro', disciplina: 'Família Cristã', duracao: '30 dias' },
-              { ord: 10, periodo: 'Novembro', disciplina: 'Graduações', duracao: '01 dia', tipo: 'graduacao' },
-              { ord: 11, periodo: 'Dezembro', disciplina: 'Férias', duracao: '30 dias', tipo: 'ferias' }
+              { ord: 1, periodo: 'Fevereiro', disciplina: 'Bibliologia', duracao: 'Por mês' },
+              { ord: 2, periodo: 'Março', disciplina: 'Doutrina do Pecado / Conversão e Salvação', duracao: 'Por mês' },
+              { ord: 3, periodo: 'Abril', disciplina: 'Panorama do A.T.', duracao: 'Por mês' },
+              { ord: 4, periodo: 'Maio', disciplina: 'Panorama do N.T.', duracao: 'Por mês' },
+              { ord: 5, periodo: 'Junho', disciplina: 'Regras de Interpretação Bíblica', duracao: 'Por mês' },
+              { ord: 6, periodo: 'Julho', disciplina: 'Férias', duracao: 'Férias', tipo: 'ferias' },
+              { ord: 7, periodo: 'Agosto', disciplina: 'Epístolas Gerais', duracao: 'Por mês' },
+              { ord: 8, periodo: 'Setembro', disciplina: 'Infância e Viagens de Paulo', duracao: 'Por mês' },
+              { ord: 9, periodo: 'Outubro', disciplina: 'Família Cristã', duracao: 'Por mês' },
+              { ord: 10, periodo: 'Novembro', disciplina: 'Graduações', duracao: 'Cerimónia', tipo: 'graduacao' },
+              { ord: 11, periodo: 'Dezembro', disciplina: 'Férias', duracao: 'Férias', tipo: 'ferias' }
             ]
           },
           {
             ano: '2.º Ano (2028)',
             modulos: [
-              { ord: 1, periodo: 'Fevereiro', disciplina: 'Cartas Paulinas', duracao: '30 dias' },
-              { ord: 2, periodo: 'Março', disciplina: 'Doutrina do Espírito Santo', duracao: '30 dias' },
-              { ord: 3, periodo: 'Abril', disciplina: 'Origem dos Anjos', duracao: '30 dias' },
-              { ord: 4, periodo: 'Maio', disciplina: 'História da Igreja', duracao: '30 dias' },
-              { ord: 5, periodo: 'Junho', disciplina: 'Jornada do Povo de Israel', duracao: '30 dias' },
-              { ord: 6, periodo: 'Julho', disciplina: 'Férias', duracao: '30 dias', tipo: 'ferias' },
-              { ord: 7, periodo: 'Agosto', disciplina: 'Evangelismo Pessoal', duracao: '30 dias' },
-              { ord: 8, periodo: 'Setembro', disciplina: 'Pedagogia e Técnicas do Ensino', duracao: '30 dias' },
-              { ord: 9, periodo: 'Outubro', disciplina: 'Épocas', duracao: '30 dias' },
-              { ord: 10, periodo: 'Novembro', disciplina: 'Graduações', duracao: '01 dia', tipo: 'graduacao' },
-              { ord: 11, periodo: 'Dezembro', disciplina: 'Férias', duracao: '30 dias', tipo: 'ferias' }
+              { ord: 1, periodo: 'Fevereiro', disciplina: 'Cartas Paulinas', duracao: 'Por mês' },
+              { ord: 2, periodo: 'Março', disciplina: 'Doutrina do Espírito Santo', duracao: 'Por mês' },
+              { ord: 3, periodo: 'Abril', disciplina: 'Origem dos Anjos', duracao: 'Por mês' },
+              { ord: 4, periodo: 'Maio', disciplina: 'História da Igreja', duracao: 'Por mês' },
+              { ord: 5, periodo: 'Junho', disciplina: 'Jornada do Povo de Israel', duracao: 'Por mês' },
+              { ord: 6, periodo: 'Julho', disciplina: 'Férias', duracao: 'Férias', tipo: 'ferias' },
+              { ord: 7, periodo: 'Agosto', disciplina: 'Evangelismo Pessoal', duracao: 'Por mês' },
+              { ord: 8, periodo: 'Setembro', disciplina: 'Pedagogia e Técnicas do Ensino', duracao: 'Por mês' },
+              { ord: 9, periodo: 'Outubro', disciplina: 'Épocas', duracao: 'Por mês' },
+              { ord: 10, periodo: 'Novembro', disciplina: 'Graduações', duracao: 'Cerimónia', tipo: 'graduacao' },
+              { ord: 11, periodo: 'Dezembro', disciplina: 'Férias', duracao: 'Férias', tipo: 'ferias' }
             ]
           },
           {
             ano: '3.º Ano (2029)',
             modulos: [
-              { ord: 1, periodo: 'Fevereiro', disciplina: 'Homilética', duracao: '30 dias' },
-              { ord: 2, periodo: 'Março', disciplina: 'Retorno', duracao: '30 dias' },
-              { ord: 3, periodo: 'Abril', disciplina: 'Tipologia e Festas Solenes', duracao: '30 dias' },
-              { ord: 4, periodo: 'Maio', disciplina: 'Daniel e Apocalipse', duracao: '30 dias' },
-              { ord: 5, periodo: 'Junho', disciplina: 'Epístolas Pastorais', duracao: '30 dias' },
-              { ord: 6, periodo: 'Julho', disciplina: 'Férias', duracao: '30 dias', tipo: 'ferias' },
-              { ord: 7, periodo: 'Agosto', disciplina: 'Heresiologia', duracao: '30 dias' },
-              { ord: 8, periodo: 'Setembro', disciplina: 'Vida e Ministério de Jesus', duracao: '30 dias' },
-              { ord: 9, periodo: 'Outubro', disciplina: 'Princípios de Liderança', duracao: '30 dias' },
-              { ord: 10, periodo: 'Novembro', disciplina: 'Graduações', duracao: '01 dia', tipo: 'graduacao' },
-              { ord: 11, periodo: 'Dezembro', disciplina: 'Férias', duracao: '30 dias', tipo: 'ferias' }
+              { ord: 1, periodo: 'Fevereiro', disciplina: 'Homilética', duracao: 'Por mês' },
+              { ord: 2, periodo: 'Março', disciplina: 'Retorno', duracao: 'Por mês' },
+              { ord: 3, periodo: 'Abril', disciplina: 'Tipologia e Festas Solenes', duracao: 'Por mês' },
+              { ord: 4, periodo: 'Maio', disciplina: 'Daniel e Apocalipse', duracao: 'Por mês' },
+              { ord: 5, periodo: 'Junho', disciplina: 'Epístolas Pastorais', duracao: 'Por mês' },
+              { ord: 6, periodo: 'Julho', disciplina: 'Férias', duracao: 'Férias', tipo: 'ferias' },
+              { ord: 7, periodo: 'Agosto', disciplina: 'Heresiologia', duracao: 'Por mês' },
+              { ord: 8, periodo: 'Setembro', disciplina: 'Vida e Ministério de Jesus', duracao: 'Por mês' },
+              { ord: 9, periodo: 'Outubro', disciplina: 'Princípios de Liderança', duracao: 'Por mês' },
+              { ord: 10, periodo: 'Novembro', disciplina: 'Graduações', duracao: 'Cerimónia', tipo: 'graduacao' },
+              { ord: 11, periodo: 'Dezembro', disciplina: 'Férias', duracao: 'Férias', tipo: 'ferias' }
             ]
           }
         ]
@@ -126,51 +127,51 @@
       {
         id: 'ensino-medio',
         nome: 'Ensino Médio',
-        categoria: 'Nível 02 • Aprofundamento Teológico',
-        requisito: '9.ª Classe concluída (ou superior)',
-        tipoEnsino: 'Modular (1 módulo de 30 dias por mês)',
+        categoria: 'Nível 02 • Modular',
+        requisito: 'Mín. 9.ª Classe',
+        tipoEnsino: 'Modular (1 disciplina por mês)',
         taxaInscricao: '400,00 MT',
         taxaInscricaoValor: 400,
         mensalidade: '300,00 MT',
         mensalidadeValor: 300,
-        duracaoResumo: '2 Anos (2.ª, 4.ª e 6.ª Feiras) • 3 Anos (Sábados)',
+        duracaoResumo: '2 Anos (Turno A: 2.ª, 4.ª e 6.ª) • 3 Anos (Turno B: Sábados)',
         duracaoPorHorario: {
           '2.ª, 4.ª e 6.ª Feiras (18h00 – 20h00)': '2 Anos',
           'Sábados (08h00 – 12h00)': '3 Anos'
         },
-        resumo: 'Aprofundamento em Teologia Bíblica do A.T. e N.T., Hermenêutica, Missiologia, Homilética, Liderança e Escatologia em regime modular mensal (18 disciplinas nucleares).',
-        nivelRecomendado: 'Requisito mínimo: 9.ª Classe',
+        resumo: 'Aprofundamento em Teologia Bíblica, Hermenêutica, Missões, Homilética, Liderança e Escatologia com 1 disciplina por mês (18 disciplinas nucleares).',
+        nivelRecomendado: 'Requisito: Mín. 9.ª Classe',
         curriculo: [
           {
             ano: '1.º Ano (2027)',
             modulos: [
-              { ord: 1, periodo: 'Fevereiro', disciplina: 'Introdução à Bíblia', duracao: '30 dias' },
-              { ord: 2, periodo: 'Março', disciplina: 'Doutrina do Pecado', duracao: '30 dias' },
-              { ord: 3, periodo: 'Abril', disciplina: 'Teologia Bíblica do A. Testamento', duracao: '30 dias' },
-              { ord: 4, periodo: 'Maio', disciplina: 'Teologia Bíblica do N. Testamento', duracao: '30 dias' },
-              { ord: 5, periodo: 'Junho', disciplina: 'Hermenêutica', duracao: '30 dias' },
-              { ord: 6, periodo: 'Julho', disciplina: 'Férias', duracao: '30 dias', tipo: 'ferias' },
-              { ord: 7, periodo: 'Agosto', disciplina: 'Elementos da Pedagogia', duracao: '30 dias' },
-              { ord: 8, periodo: 'Setembro', disciplina: 'Homilética', duracao: '30 dias' },
-              { ord: 9, periodo: 'Outubro', disciplina: 'Formação Espiritual', duracao: '30 dias' },
-              { ord: 10, periodo: 'Novembro', disciplina: 'Graduações', duracao: '01 dia', tipo: 'graduacao' },
-              { ord: 11, periodo: 'Dezembro', disciplina: 'Férias', duracao: '30 dias', tipo: 'ferias' }
+              { ord: 1, periodo: 'Fevereiro', disciplina: 'Introdução à Bíblia', duracao: 'Por mês' },
+              { ord: 2, periodo: 'Março', disciplina: 'Doutrina do Pecado', duracao: 'Por mês' },
+              { ord: 3, periodo: 'Abril', disciplina: 'Teologia Bíblica do A. Testamento', duracao: 'Por mês' },
+              { ord: 4, periodo: 'Maio', disciplina: 'Teologia Bíblica do N. Testamento', duracao: 'Por mês' },
+              { ord: 5, periodo: 'Junho', disciplina: 'Hermenêutica', duracao: 'Por mês' },
+              { ord: 6, periodo: 'Julho', disciplina: 'Férias', duracao: 'Férias', tipo: 'ferias' },
+              { ord: 7, periodo: 'Agosto', disciplina: 'Elementos da Pedagogia', duracao: 'Por mês' },
+              { ord: 8, periodo: 'Setembro', disciplina: 'Homilética', duracao: 'Por mês' },
+              { ord: 9, periodo: 'Outubro', disciplina: 'Formação Espiritual', duracao: 'Por mês' },
+              { ord: 10, periodo: 'Novembro', disciplina: 'Graduações', duracao: 'Cerimónia', tipo: 'graduacao' },
+              { ord: 11, periodo: 'Dezembro', disciplina: 'Férias', duracao: 'Férias', tipo: 'ferias' }
             ]
           },
           {
             ano: '2.º Ano (2028)',
             modulos: [
-              { ord: 1, periodo: 'Fevereiro', disciplina: 'História da Igreja', duracao: '30 dias' },
-              { ord: 2, periodo: 'Março', disciplina: 'Teologia de Missões', duracao: '30 dias' },
-              { ord: 3, periodo: 'Abril', disciplina: 'Teologia de Missões 2', duracao: '30 dias' },
-              { ord: 4, periodo: 'Maio', disciplina: 'Família Cristã', duracao: '30 dias' },
-              { ord: 5, periodo: 'Junho', disciplina: 'História de Israel', duracao: '30 dias' },
-              { ord: 6, periodo: 'Julho', disciplina: 'Férias', duracao: '30 dias', tipo: 'ferias' },
-              { ord: 7, periodo: 'Agosto', disciplina: 'Cartas Pastorais e Liderança', duracao: '30 dias' },
-              { ord: 8, periodo: 'Setembro', disciplina: 'Heresiologia', duracao: '30 dias' },
-              { ord: 9, periodo: 'Outubro', disciplina: 'Escatologia', duracao: '30 dias' },
-              { ord: 10, periodo: 'Novembro', disciplina: 'Graduações', duracao: '01 dia', tipo: 'graduacao' },
-              { ord: 11, periodo: 'Dezembro', disciplina: 'Férias', duracao: '30 dias', tipo: 'ferias' }
+              { ord: 1, periodo: 'Fevereiro', disciplina: 'História da Igreja', duracao: 'Por mês' },
+              { ord: 2, periodo: 'Março', disciplina: 'Teologia de Missões', duracao: 'Por mês' },
+              { ord: 3, periodo: 'Abril', disciplina: 'Teologia de Missões 2', duracao: 'Por mês' },
+              { ord: 4, periodo: 'Maio', disciplina: 'Família Cristã', duracao: 'Por mês' },
+              { ord: 5, periodo: 'Junho', disciplina: 'História de Israel', duracao: 'Por mês' },
+              { ord: 6, periodo: 'Julho', disciplina: 'Férias', duracao: 'Férias', tipo: 'ferias' },
+              { ord: 7, periodo: 'Agosto', disciplina: 'Cartas Pastorais e Liderança', duracao: 'Por mês' },
+              { ord: 8, periodo: 'Setembro', disciplina: 'Heresiologia', duracao: 'Por mês' },
+              { ord: 9, periodo: 'Outubro', disciplina: 'Escatologia', duracao: 'Por mês' },
+              { ord: 10, periodo: 'Novembro', disciplina: 'Graduações', duracao: 'Cerimónia', tipo: 'graduacao' },
+              { ord: 11, periodo: 'Dezembro', disciplina: 'Férias', duracao: 'Férias', tipo: 'ferias' }
             ]
           }
         ]
@@ -188,17 +189,19 @@
 
     horarios: [
       {
-        codigo: 'OPCAO_A',
+        codigo: 'TURNO_A',
+        turnoLabel: 'Turno A',
         titulo: '2.ª, 4.ª e 6.ª Feiras',
         periodo: '18h00 – 20h00',
-        detalhe: 'Duração: Ensino Básico (3 Anos) • Ensino Médio (2 Anos)',
+        detalhe: 'Básico: 3 Anos  •  Médio: 2 Anos',
         valor: '2.ª, 4.ª e 6.ª Feiras (18h00 – 20h00)'
       },
       {
-        codigo: 'OPCAO_B',
+        codigo: 'TURNO_B',
+        turnoLabel: 'Turno B',
         titulo: 'Sábados',
         periodo: '08h00 – 12h00',
-        detalhe: 'Duração: Ensino Básico (4 Anos) • Ensino Médio (3 Anos)',
+        detalhe: 'Básico: 4 Anos  •  Médio: 3 Anos',
         valor: 'Sábados (08h00 – 12h00)'
       }
     ],
@@ -213,26 +216,26 @@
 
     perguntasFrequentes: [
       {
+        pergunta: 'Como e quando é feito o pagamento da inscrição e das propinas?',
+        resposta: 'Este formulário destina-se exclusivamente à pré-inscrição online — ainda não é possível efectuar pagamentos a partir desta plataforma. Em Janeiro de 2027 serão anunciados oficialmente os dias e locais/meios de pagamento dos cursos inscritos.'
+      },
+      {
         pergunta: 'Quais são os requisitos académicos para o Ensino Básico e para o Ensino Médio?',
         resposta: 'Para o Ensino Básico o requisito é até à 9.ª Classe. Para o Ensino Médio exige-se a 9.ª Classe concluída (ou nível académico superior).'
       },
       {
-        pergunta: 'Quais são as taxas de inscrição, mensalidades e duração dos cursos?',
-        resposta: 'No Ensino Básico: Inscrição de 200,00 MT e Mensalidade de 100,00 MT (duração de 3 Anos às 2.ª, 4.ª e 6.ª feiras das 18h00 às 20h00, ou 4 Anos aos sábados das 08h00 às 12h00). No Ensino Médio: Inscrição de 400,00 MT e Mensalidade de 300,00 MT (duração de 2 Anos durante a semana ou 3 Anos aos sábados).'
+        pergunta: 'Quais são as taxas regulamentares e a duração em cada turno?',
+        resposta: 'Ensino Básico: Inscrição de 200,00 MT e Mensalidade de 100,00 MT (3 Anos no Turno A: 2.ª, 4.ª e 6.ª das 18h00 às 20h00; ou 4 Anos no Turno B: Sábados das 08h00 às 12h00). Ensino Médio: Inscrição de 400,00 MT e Mensalidade de 300,00 MT (2 Anos no Turno A ou 3 Anos no Turno B).'
       },
       {
         pergunta: 'Como funciona o regime de ensino modular da Escola Bíblica Salvação de Cristo?',
-        resposta: 'O ensino é 100% modular, com 1 módulo (disciplina) de 30 dias por mês entre Fevereiro e Outubro. Os meses de Julho e Dezembro são dedicados a férias escolares, realizando-se as graduações em Novembro.'
-      },
-      {
-        pergunta: 'Preciso ter email para receber o meu comprovativo oficial?',
-        resposta: 'Não é obrigatório ter email, desde que indique um número de telefone moçambicano válido (+258). O comprovativo oficial em PDF (assinado digitalmente pela Secretaria Geral) é descarregado na hora no seu ecrã e pode ser confirmado pelo WhatsApp +258 84 360 8914.'
+        resposta: 'O ensino é modular, com 1 disciplina por mês entre Fevereiro e Outubro. Os meses de Julho e Dezembro são dedicados a férias escolares, realizando-se as graduações em Novembro.'
       }
     ]
   };
 
   /**
-   * Calcula metadados académicos e financeiros exactos para um Curso + Horário
+   * Calcula metadados académicos e financeiros exactos para um Curso + Turno
    */
   function resolveCourseAcademicMeta(cursoNome, horarioValor, customConfig) {
     var cfg = customConfig || DEFAULT_PUBLIC_CONFIG;
@@ -247,7 +250,6 @@
       }
     }
 
-    // Fallback por palavra-chave caso o nome tenha sido ligeiramente editado na folha CONFIGURACOES
     if (!found) {
       if (target.indexOf('médio') !== -1 || target.indexOf('medio') !== -1) {
         found = DEFAULT_PUBLIC_CONFIG.cursos[1];
@@ -260,8 +262,8 @@
       return {
         curso: cursoNome || '—',
         requisito: 'Conforme regulamento escolar',
-        tipoEnsino: 'Modular (1 módulo por mês)',
-        duracao: 'Conforme período seleccionado',
+        tipoEnsino: 'Modular (1 disciplina por mês)',
+        duracao: 'Conforme turno seleccionado',
         taxaInscricao: 'A confirmar na Secretaria',
         mensalidade: 'A confirmar na Secretaria'
       };
@@ -281,7 +283,7 @@
       curso: found.nome,
       categoria: found.categoria || 'Formação Modular',
       requisito: found.requisito || '—',
-      tipoEnsino: found.tipoEnsino || 'Modular (1 módulo de 30 dias por mês)',
+      tipoEnsino: found.tipoEnsino || 'Modular (1 disciplina por mês)',
       duracao: duracao,
       taxaInscricao: found.taxaInscricao || '—',
       mensalidade: found.mensalidade || '—'

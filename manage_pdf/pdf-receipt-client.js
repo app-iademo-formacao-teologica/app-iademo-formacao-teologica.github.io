@@ -71,8 +71,8 @@
       : {
           curso: r.curso || '—',
           requisito: 'Conforme regulamento',
-          tipoEnsino: 'Modular (1 módulo de 30 dias/mês)',
-          duracao: 'Conforme período',
+          tipoEnsino: 'Modular (1 disciplina por mês)',
+          duracao: 'Conforme turno',
           taxaInscricao: '—',
           mensalidade: '—'
         };
@@ -112,12 +112,12 @@
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(7.8);
     doc.setTextColor(GOLD_500[0], GOLD_500[1], GOLD_500[2]);
-    doc.text('DOCUMENTO OFICIAL DE INSCRIÇÃO  •  ' + (inst.sigla || 'IADEMO'), 18, 17);
+    doc.text('DOCUMENTO OFICIAL DE PRÉ-INSCRIÇÃO  •  ' + (inst.sigla || 'IADEMO'), 18, 17);
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(20);
+    doc.setFontSize(19.5);
     doc.setTextColor(INK_950[0], INK_950[1], INK_950[2]);
-    doc.text('Comprovativo de Inscrição', 18, 26.5);
+    doc.text('Comprovativo de Pré-Inscrição', 18, 26.5);
 
     // Logotipo IADEMO alinhado à direita sobre fundo branco puro
     if (logoObj && logoObj.dataUri) {
@@ -235,7 +235,7 @@
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
     doc.setTextColor(SLATE_700[0], SLATE_700[1], SLATE_700[2]);
-    doc.text('Período: ' + String(r.horario || '—'), 18, rowY + 5.6, { maxWidth: 93 });
+    doc.text('Turno / Horário: ' + String(r.horario || '—'), 18, rowY + 5.6, { maxWidth: 93 });
 
     doc.setFontSize(8.1);
     doc.setTextColor(SLATE_500[0], SLATE_500[1], SLATE_500[2]);
@@ -279,35 +279,35 @@
     doc.line(115, sumY + 9.4, 192, sumY + 9.4);
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10.4);
+    doc.setFontSize(10.2);
     doc.setTextColor(INK_950[0], INK_950[1], INK_950[2]);
-    doc.text('Valor da Inscrição', 115, sumY + 15.4);
+    doc.text('Taxa de Inscrição (a pagar em Jan/2027)', 115, sumY + 15.4);
     doc.text(String(meta.taxaInscricao), 192, sumY + 15.4, { align: 'right' });
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.6);
+    doc.setFontSize(7.4);
     doc.setTextColor(SLATE_500[0], SLATE_500[1], SLATE_500[2]);
-    doc.text('Regularização da taxa e confirmação de turma junto da Secretaria Geral.', 192, sumY + 20.5, { align: 'right' });
+    doc.text('Sem pagamento online. Os dias de pagamento serão anunciados em Janeiro de 2027.', 192, sumY + 20.5, { align: 'right' });
 
-    // 6. Cartão Minimalista de Condições Académicas & Calendário Modular
+    // 6. Cartão Minimalista de Condições Académicas & Aviso de Pagamento
     var noteY = 174;
     doc.setFillColor(SURFACE_50[0], SURFACE_50[1], SURFACE_50[2]);
-    doc.roundedRect(18, noteY, 174, 31, 1.5, 1.5, 'F');
+    doc.roundedRect(18, noteY, 174, 32, 1.5, 1.5, 'F');
     doc.setFillColor(NAVY_900[0], NAVY_900[1], NAVY_900[2]);
-    doc.rect(18, noteY, 1.3, 31, 'F');
+    doc.rect(18, noteY, 1.3, 32, 'F');
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8.3);
     doc.setTextColor(NAVY_900[0], NAVY_900[1], NAVY_900[2]);
-    doc.text('CONDIÇÕES ACADÉMICAS & INFORMAÇÕES DA SECRETARIA GERAL', 23.5, noteY + 6.8);
+    doc.text('NOTA IMPORTANTE — PRÉ-INSCRIÇÃO & PAGAMENTOS (JANEIRO DE 2027)', 23.5, noteY + 6.8);
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.2);
+    doc.setFontSize(8.1);
     doc.setTextColor(SLATE_700[0], SLATE_700[1], SLATE_700[2]);
     var terms = [
-      '1. A sua inscrição foi registada oficialmente na Escola Bíblica Salvação de Cristo (' + (inst.sigla || 'IADEMO') + ').',
-      '2. Regime Modular: 1 módulo de 30 dias por mês (Fevereiro a Outubro), Férias em Julho e Dezembro e Graduações em Novembro.',
-      '3. Este comprovativo digital possui logotipo oficial e assinatura digital da Secretaria Geral, dispensando carimbo físico.'
+      '1. Este comprovativo confirma a sua pré-inscrição na Escola Bíblica Salvação de Cristo (' + (inst.sigla || 'IADEMO') + ').',
+      '2. Ainda não são realizados pagamentos nesta plataforma; em Janeiro de 2027 serão anunciados os dias de pagamento dos cursos.',
+      '3. Regime Modular (1 disciplina por mês, Fev–Out; Férias Jul/Dez; Graduação Nov). Autenticado digitalmente, dispensa carimbo.'
     ];
     var ty = noteY + 13;
     terms.forEach(function (line) {
