@@ -24,13 +24,13 @@ function doGet(e) {
 
   if (params.page === 'admin') {
     return HtmlService.createHtmlOutputFromFile('AdminView')
-      .setTitle('Painel do Administrador — Formação Teológica IADEMO')
+      .setTitle('Secretaria Geral — Escola Bíblica Salvação de Cristo (IADEMO)')
       .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.DEFAULT)
       .addMetaTag('viewport', 'width=device-width, initial-scale=1.0');
   }
 
   return HtmlService.createHtmlOutputFromFile('IndexView')
-    .setTitle('Formação Teológica — IADEMO | Inscrições Online')
+    .setTitle('Escola Bíblica Salvação de Cristo — IADEMO | Inscrições Online')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.DEFAULT)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1.0');
 }

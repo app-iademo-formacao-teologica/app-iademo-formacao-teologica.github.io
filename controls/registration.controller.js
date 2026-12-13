@@ -55,42 +55,71 @@
       Object.assign(base.inscricoes, serverData.inscricoes);
     }
     if (Array.isArray(serverData.cursos) && serverData.cursos.length > 0) {
-      // Preservar descrições ricas caso os nomes coincidam; criar card limpo para novos cursos
-      var byName = {};
-      base.cursos.forEach(function (c) { byName[c.nome.toLowerCase()] = c; });
-      base.cursos = serverData.cursos.map(function (item, idx) {
-        if (typeof item === 'string') {
-          var existing = byName[item.trim().toLowerCase()];
-          if (existing) return existing;
-          return {
-            id: 'curso-' + (idx + 1),
-            nome: item.trim(),
-            categoria: 'Formação Teológica',
-            resumo: 'Curso integrante do plano formativo do Departamento de Formação Teológica da IADEMO.',
-            nivelRecomendado: 'Aberto a candidatos elegíveis'
-          };
-        }
-        return item;
-      });
+      // Ignorar lista legada anterior à Proposta Oficial caso a folha antiga ainda não tenha migrado
+      var firstCourseName = typeof serverData.cursos[0] === 'string'
+        ? serverData.cursos[0].trim().toLowerCase()
+        : String((serverData.cursos[0] && serverData.cursos[0].nome) || '').trim().toLowerCase();
+      var isLegacyPlaceholderList = firstCourseName === 'teologia básica' && serverData.cursos.length === 6;
+
+      if (!isLegacyPlaceholderList) {
+        var byName = {};
+        base.cursos.forEach(function (c) { byName[c.nome.toLowerCase()] = c; });
+        base.cursos = serverData.cursos.map(function (item, idx) {
+          if (typeof item === 'string') {
+            var existing = byName[item.trim().toLowerCase()];
+            if (existing) return existing;
+            return {
+              id: 'curso-' + (idx + 1),
+              nome: item.trim(),
+              categoria: 'Escola Bíblica Salvação de Cristo',
+              requisito: 'Conforme regulamento',
+              tipoEnsino: 'Modular (1 módulo de 30 dias por mês)',
+              taxaInscricao: 'Consultar Secretaria',
+              mensalidade: 'Consultar Secretaria',
+              duracaoResumo: 'Conforme período seleccionado',
+              resumo: 'Curso integrante do plano formativo da Escola Bíblica Salvação de Cristo (IADEMO).',
+              nivelRecomendado: 'Aberto a candidatos elegíveis',
+              curriculo: []
+            };
+          }
+          return item;
+        });
+      }
     }
     if (Array.isArray(serverData.classes) && serverData.classes.length > 0) {
-      base.classes = serverData.classes;
+      var isLegacyClasses = String(serverData.classes[0] || '').indexOf('7.ª a 10.ª') === 0;
+      if (!isLegacyClasses) {
+        base.classes = serverData.classes;
+      }
     }
     if (Array.isArray(serverData.horarios) && serverData.horarios.length > 0) {
-      base.horarios = serverData.horarios.map(function (h, idx) {
-        if (typeof h === 'string') {
-          var text = h.trim();
-          var matchParen = text.match(/^([^(]+)\(([^)]+)\)$/);
-          return {
-            codigo: 'OPCAO_' + String.fromCharCode(65 + idx),
-            titulo: matchParen ? matchParen[1].trim() : 'Opção ' + (idx + 1),
-            periodo: matchParen ? matchParen[2].trim() : text,
-            detalhe: 'Horário disponível para o presente ciclo lectivo',
-            valor: text
-          };
-        }
-        return h;
-      });
+      var isLegacySchedules = String(serverData.horarios[0] || '').indexOf('Meio da semana') === 0;
+      if (!isLegacySchedules) {
+        var byVal = {};
+        base.horarios.forEach(function (bh) { byVal[bh.valor.toLowerCase()] = bh; });
+        base.horarios = serverData.horarios.map(function (h, idx) {
+          if (typeof h === 'string') {
+            var text = h.trim();
+            if (byVal[text.toLowerCase()]) return byVal[text.toLowerCase()];
+            var matchParen = text.match(/^([^(]+)\(([^)]+)\)$/);
+            return {
+              codigo: 'OPCAO_' + String.fromCharCode(65 + idx),
+              titulo: matchParen ? matchParen[1].trim() : 'Opção ' + (idx + 1),
+              periodo: matchParen ? matchParen[2].trim() : text,
+              detalhe: 'Regime Modular Mensal',
+              valor: text
+            };
+          }
+          return h;
+        });
+      }
+    }
+    // Garantir que nenhum nome antigo vindo de cache anterior sobreponha o nome oficial
+    if (base.instituicao && String(base.instituicao.nomeIgreja || '').indexOf('Assemb') !== -1) {
+      base.instituicao.nomeIgreja = 'IADEMO — Igreja Amor de Deus em Moçambique';
+    }
+    if (base.instituicao && base.instituicao.departamento === 'Departamento de Formação Teológica') {
+      base.instituicao.departamento = 'Departamento de Formação e Estudos';
     }
     return base;
   }

@@ -41,7 +41,7 @@ function sendRegistrationConfirmationEmail_(regRecord, pdfBlob, settings, forceS
       return { sent: false, status: 'QUOTA_EXCEDIDA', detail: 'Quota diária esgotada' };
     }
 
-    var subject = 'Confirmação de Inscrição — Formação Teológica';
+    var subject = 'Confirmação de Inscrição — Escola Bíblica Salvação de Cristo (IADEMO)';
     var htmlBody = buildConfirmationEmailHtml_(regRecord, cfg);
     var plainBody = buildConfirmationEmailPlain_(regRecord, cfg);
     var attachments = pdfBlob ? [pdfBlob] : [];
@@ -106,53 +106,61 @@ function listAvailableGmailAliases_() {
 
 function buildConfirmationEmailPlain_(r, cfg) {
   var nomeIgreja = cfg.NOME_IGREJA || APP_CONSTANTS.DEFAULTS.NOME_IGREJA;
+  var nomeDept = cfg.NOME_DEPARTAMENTO || APP_CONSTANTS.DEFAULTS.NOME_DEPARTAMENTO;
+  var nomeEscola = cfg.NOME_ESCOLA || APP_CONSTANTS.DEFAULTS.NOME_ESCOLA;
+  var secretario = cfg.SECRETARIO_GERAL || APP_CONSTANTS.DEFAULTS.SECRETARIO_GERAL;
   var waDisplay = formatMozPhoneDisplay_(cfg.WHATSAPP_SECRETARIA || APP_CONSTANTS.DEFAULTS.WHATSAPP_SECRETARIA);
+  var meta = resolveCourseMetaServer_(r.curso, r.horario);
 
   return [
     'Prezado(a) ' + r.nomeCompleto + ',',
     '',
-    'A sua inscrição nos Cursos de Formação em Teologia da ' + nomeIgreja + ' foi registada com sucesso.',
+    'A sua inscrição na ' + nomeEscola + ' (' + nomeDept + ' — ' + nomeIgreja + ') foi registada com sucesso.',
     '',
     'Número de inscrição: ' + r.idInscricao,
-    'Curso: ' + r.curso,
-    'Horário: ' + r.horario,
+    'Nível / Curso: ' + r.curso + ' (' + meta.duracao + ' — Regime Modular)',
+    'Período: ' + r.horario,
+    'Taxa de Inscrição: ' + meta.taxaInscricao + ' | Mensalidade: ' + meta.mensalidade,
     'Estado: ' + (r.estadoInscricao || 'INSCRIÇÃO REGISTADA'),
     '',
-    'Em anexo, encontra-se o comprovativo oficial da sua inscrição em formato PDF.',
+    'Em anexo, encontra-se o comprovativo oficial da sua inscrição em PDF, assinado digitalmente.',
     '',
-    'Agradecemos o seu interesse na formação e desejamos-lhe uma excelente jornada de aprendizagem.',
-    '',
-    'Para qualquer esclarecimento, contacte a Secretaria pelo WhatsApp: ' + waDisplay,
+    'Para qualquer esclarecimento, contacte a Secretaria Geral pelo WhatsApp: ' + waDisplay,
     '',
     'Com os melhores cumprimentos,',
-    'Departamento de Formação Teológica — ' + (cfg.SIGLA_IGREJA || 'IADEMO')
+    secretario,
+    'Secretário Geral — ' + nomeEscola + ' (' + (cfg.SIGLA_IGREJA || 'IADEMO') + ')'
   ].join('\n');
 }
 
 function buildConfirmationEmailHtml_(r, cfg) {
   var nomeIgreja = escapeHtml_(cfg.NOME_IGREJA || APP_CONSTANTS.DEFAULTS.NOME_IGREJA);
+  var nomeDept = escapeHtml_(cfg.NOME_DEPARTAMENTO || APP_CONSTANTS.DEFAULTS.NOME_DEPARTAMENTO);
+  var nomeEscola = escapeHtml_(cfg.NOME_ESCOLA || APP_CONSTANTS.DEFAULTS.NOME_ESCOLA);
+  var secretario = escapeHtml_(cfg.SECRETARIO_GERAL || APP_CONSTANTS.DEFAULTS.SECRETARIO_GERAL);
   var sigla = escapeHtml_(cfg.SIGLA_IGREJA || APP_CONSTANTS.DEFAULTS.SIGLA_IGREJA);
   var waDisplay = escapeHtml_(formatMozPhoneDisplay_(cfg.WHATSAPP_SECRETARIA || APP_CONSTANTS.DEFAULTS.WHATSAPP_SECRETARIA));
+  var meta = resolveCourseMetaServer_(r.curso, r.horario);
 
   return '<div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;color:#1e293b;">' +
     '<div style="background:#0f2942;color:#ffffff;padding:22px 24px;border-bottom:4px solid #c59b27;">' +
-    '<div style="font-size:12px;color:#fde047;font-weight:bold;text-transform:uppercase;">' + sigla + ' • Formação Teológica</div>' +
-    '<h2 style="margin:6px 0 0 0;font-size:20px;">Confirmação de Inscrição</h2>' +
+    '<div style="font-size:11px;color:#fde047;font-weight:bold;text-transform:uppercase;">' + sigla + ' • ' + nomeDept + '</div>' +
+    '<h2 style="margin:6px 0 0 0;font-size:19px;">' + nomeEscola + '</h2>' +
     '</div>' +
     '<div style="padding:24px;line-height:1.6;font-size:14px;">' +
     '<p>Prezado(a) <strong>' + escapeHtml_(r.nomeCompleto) + '</strong>,</p>' +
-    '<p>A sua inscrição nos Cursos de Formação em Teologia da <strong>' + nomeIgreja + '</strong> foi registada com sucesso.</p>' +
+    '<p>A sua inscrição na <strong>' + nomeEscola + '</strong> (<em>' + nomeIgreja + '</em>) foi registada com sucesso.</p>' +
     '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:16px;margin:18px 0;">' +
-    '<p style="margin:4px 0;"><strong>Número de inscrição:</strong> <span style="color:#0f2942;font-size:16px;font-weight:bold;">' + escapeHtml_(r.idInscricao) + '</span></p>' +
-    '<p style="margin:4px 0;"><strong>Curso:</strong> ' + escapeHtml_(r.curso) + '</p>' +
-    '<p style="margin:4px 0;"><strong>Horário:</strong> ' + escapeHtml_(r.horario) + '</p>' +
+    '<p style="margin:4px 0;"><strong>Número do recibo:</strong> <span style="color:#0f2942;font-size:16px;font-weight:bold;">' + escapeHtml_(r.idInscricao) + '</span></p>' +
+    '<p style="margin:4px 0;"><strong>Nível / Curso:</strong> ' + escapeHtml_(r.curso) + ' (' + escapeHtml_(meta.duracao) + ')</p>' +
+    '<p style="margin:4px 0;"><strong>Período:</strong> ' + escapeHtml_(r.horario) + '</p>' +
+    '<p style="margin:4px 0;"><strong>Taxas Regulamentares:</strong> Inscrição ' + escapeHtml_(meta.taxaInscricao) + ' • Mensalidade ' + escapeHtml_(meta.mensalidade) + '/mês</p>' +
     '<p style="margin:4px 0;"><strong>Estado:</strong> <span style="color:#15803d;font-weight:bold;">' + escapeHtml_(r.estadoInscricao || 'INSCRIÇÃO REGISTADA') + '</span></p>' +
     '</div>' +
-    '<p>Em anexo, encontra-se o <strong>comprovativo da sua inscrição</strong> em formato PDF.</p>' +
-    '<p>Agradecemos o seu interesse na formação e desejamos-lhe uma excelente jornada de aprendizagem.</p>' +
-    '<p style="margin-top:22px;">Com os melhores cumprimentos,<br><strong>Departamento de Formação Teológica</strong><br>' + nomeIgreja + '</p>' +
+    '<p>Em anexo, encontra-se o <strong>comprovativo oficial em PDF</strong>, autenticado digitalmente pela Secretaria Geral.</p>' +
+    '<p style="margin-top:22px;">Com os melhores cumprimentos,<br><strong>' + secretario + '</strong><br>Secretário Geral — ' + nomeEscola + '<br>' + nomeDept + ' • ' + sigla + '</p>' +
     '</div>' +
     '<div style="background:#f1f5f9;padding:14px 24px;font-size:12px;color:#64748b;text-align:center;">' +
-    'Secretaria de Formação Teológica • WhatsApp: ' + waDisplay +
+    nomeEscola + ' • WhatsApp Secretaria: ' + waDisplay +
     '</div></div>';
 }

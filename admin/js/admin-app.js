@@ -247,12 +247,18 @@
     el('cfgAnoReferencia').value = s.ANO_REFERENCIA || new Date().getFullYear();
     el('cfgDataInicio').value = s.DATA_INICIO_INSCRICOES || '';
     el('cfgDataFim').value = s.DATA_FIM_INSCRICOES || '';
-    el('cfgNomeIgreja').value = s.NOME_IGREJA || 'IADEMO — Igreja Assembleia de Deus em Moçambique';
-    el('cfgNomeDepartamento').value = s.NOME_DEPARTAMENTO || 'Departamento de Formação Teológica';
+    el('cfgNomeIgreja').value = (!s.NOME_IGREJA || s.NOME_IGREJA.indexOf('Assemb') !== -1)
+      ? 'IADEMO — Igreja Amor de Deus em Moçambique'
+      : s.NOME_IGREJA;
+    el('cfgNomeDepartamento').value = (!s.NOME_DEPARTAMENTO || s.NOME_DEPARTAMENTO === 'Departamento de Formação Teológica')
+      ? 'Departamento de Formação e Estudos'
+      : s.NOME_DEPARTAMENTO;
+    if (el('cfgNomeEscola')) el('cfgNomeEscola').value = s.NOME_ESCOLA || 'Escola Bíblica Salvação de Cristo';
+    if (el('cfgSecretarioGeral')) el('cfgSecretarioGeral').value = s.SECRETARIO_GERAL || 'Lázar Muchanga';
     el('cfgWhatsappSecretaria').value = s.WHATSAPP_SECRETARIA || '+258843608914';
     el('cfgEmailPublico').value = s.EMAIL_INSTITUCIONAL_PUBLICO || '';
     el('cfgEmailActivo').value = s.EMAIL_CONFIRMACAO_ACTIVO || 'SIM';
-    el('cfgNomeRemetente').value = s.NOME_REMETENTE_EMAIL || 'IADEMO | Formação Teológica';
+    el('cfgNomeRemetente').value = s.NOME_REMETENTE_EMAIL || 'IADEMO | Escola Bíblica Salvação de Cristo';
     el('cfgSendAsAlias').value = s.SEND_AS_ALIAS || '';
     el('cfgMensagemEncerramento').value = s.MENSAGEM_ENCERRAMENTO || '';
 
@@ -327,12 +333,14 @@
 
     var details = el('modalCandidateDetails');
     details.innerHTML = '';
+    var meta = window.IADEMO.Config.resolveCourseAcademicMeta(candidate.curso, candidate.horario);
     var pairs = [
       ['Data de Registo', candidate.dataInscricao],
       ['Sexo / Idade', (candidate.sexo || '—') + ' • ' + (candidate.idade || '—') + ' anos'],
-      ['Classe / Nível', candidate.classe || '—'],
-      ['Curso', candidate.curso || '—'],
-      ['Horário', candidate.horario || '—'],
+      ['Habilitação / Classe', candidate.classe || '—'],
+      ['Nível / Curso', (candidate.curso || '—') + ' (' + meta.duracao + ')'],
+      ['Período Lectivo', candidate.horario || '—'],
+      ['Taxas do Nível', 'Inscrição: ' + meta.taxaInscricao + ' | Mensalidade: ' + meta.mensalidade],
       ['Telefone', candidate.telefone ? window.IADEMO.Validators.formatMozPhoneDisplay(candidate.telefone) : 'Não informado'],
       ['Email', candidate.email || 'Não informado'],
       ['Estado Email', candidate.estadoEmail || '—']
@@ -499,6 +507,8 @@
         DATA_FIM_INSCRICOES: el('cfgDataFim').value.trim(),
         NOME_IGREJA: el('cfgNomeIgreja').value.trim(),
         NOME_DEPARTAMENTO: el('cfgNomeDepartamento').value.trim(),
+        NOME_ESCOLA: el('cfgNomeEscola') ? el('cfgNomeEscola').value.trim() : 'Escola Bíblica Salvação de Cristo',
+        SECRETARIO_GERAL: el('cfgSecretarioGeral') ? el('cfgSecretarioGeral').value.trim() : 'Lázar Muchanga',
         WHATSAPP_SECRETARIA: el('cfgWhatsappSecretaria').value.trim(),
         EMAIL_INSTITUCIONAL_PUBLICO: el('cfgEmailPublico').value.trim(),
         EMAIL_CONFIRMACAO_ACTIVO: el('cfgEmailActivo').value,
@@ -552,8 +562,14 @@
     el('modalDownloadPdfBtn').addEventListener('click', function () {
       if (!state.selectedCandidate) return;
       var customCfg = window.IADEMO.Config.cloneDefaultConfig();
-      if (state.rawSettings.NOME_IGREJA) customCfg.instituicao.nomeIgreja = state.rawSettings.NOME_IGREJA;
-      if (state.rawSettings.NOME_DEPARTAMENTO) customCfg.instituicao.departamento = state.rawSettings.NOME_DEPARTAMENTO;
+      if (state.rawSettings.NOME_IGREJA && state.rawSettings.NOME_IGREJA.indexOf('Assemb') === -1) {
+        customCfg.instituicao.nomeIgreja = state.rawSettings.NOME_IGREJA;
+      }
+      if (state.rawSettings.NOME_DEPARTAMENTO && state.rawSettings.NOME_DEPARTAMENTO !== 'Departamento de Formação Teológica') {
+        customCfg.instituicao.departamento = state.rawSettings.NOME_DEPARTAMENTO;
+      }
+      if (state.rawSettings.NOME_ESCOLA) customCfg.instituicao.escola = state.rawSettings.NOME_ESCOLA;
+      if (state.rawSettings.SECRETARIO_GERAL) customCfg.instituicao.secretarioGeral = state.rawSettings.SECRETARIO_GERAL;
       window.IADEMO.PdfManager.downloadReceipt(state.selectedCandidate, customCfg);
     });
 

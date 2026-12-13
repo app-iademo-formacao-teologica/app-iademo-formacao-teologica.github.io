@@ -1,10 +1,24 @@
 /**
  * PDF.gs — Geração Oficial e Arquivo Privado do Comprovativo PDF no Google Drive
+ * Design Editorial Minimalista (Estilo Claude AI / Starlink / Stripe)
+ * Autenticação: Logotipo Oficial IADEMO + Assinatura Digital do Secretário Geral (Lázar Muchanga).
+ * Dispensa carimbo físico.
  *
  * Regra Crítica de Privacidade:
  * - O ficheiro no Google Drive permanece estritamente PRIVADO (sem links públicos).
  * - Nunca inclui o email pessoal técnico do administrador no documento.
  */
+
+function computeVerifyCodeServer_(idInscricao, nomeCompleto) {
+  var raw = String(idInscricao || '') + '|' + String(nomeCompleto || '') + '|IADEMO-EBSC';
+  var h1 = 0x811c9dc5;
+  for (var i = 0; i < raw.length; i++) {
+    h1 ^= raw.charCodeAt(i);
+    h1 = (h1 * 0x01000193) >>> 0;
+  }
+  var hex = ('00000000' + h1.toString(16).toUpperCase()).slice(-8);
+  return 'EBS-' + hex.slice(0, 4) + '-' + hex.slice(4, 8);
+}
 
 function generateAndArchiveReceiptPdf_(regRecord, settings) {
   var cfg = settings || getSettingsMap_();
@@ -29,68 +43,100 @@ function buildReceiptHtmlServer_(r, cfg) {
   var sigla = escapeHtml_(cfg.SIGLA_IGREJA || APP_CONSTANTS.DEFAULTS.SIGLA_IGREJA);
   var nomeIgreja = escapeHtml_(cfg.NOME_IGREJA || APP_CONSTANTS.DEFAULTS.NOME_IGREJA);
   var nomeDept = escapeHtml_(cfg.NOME_DEPARTAMENTO || APP_CONSTANTS.DEFAULTS.NOME_DEPARTAMENTO);
+  var nomeEscola = escapeHtml_(cfg.NOME_ESCOLA || APP_CONSTANTS.DEFAULTS.NOME_ESCOLA);
+  var secretario = escapeHtml_(cfg.SECRETARIO_GERAL || APP_CONSTANTS.DEFAULTS.SECRETARIO_GERAL);
   var waDisplay = escapeHtml_(formatMozPhoneDisplay_(cfg.WHATSAPP_SECRETARIA || APP_CONSTANTS.DEFAULTS.WHATSAPP_SECRETARIA));
+
   var logoUri = typeof IADEMO_LOGO_DATA_URI !== 'undefined' ? IADEMO_LOGO_DATA_URI : '';
+  var sigUri = typeof IADEMO_SIGNATURE_DATA_URI !== 'undefined' ? IADEMO_SIGNATURE_DATA_URI : '';
 
   var telDisplay = r.telefone ? escapeHtml_(formatMozPhoneDisplay_(r.telefone)) : 'Não informado';
   var emailDisplay = r.email ? escapeHtml_(r.email) : 'Não informado';
+  var verifyCode = escapeHtml_(computeVerifyCodeServer_(r.idInscricao, r.nomeCompleto));
+  var meta = resolveCourseMetaServer_(r.curso, r.horario);
 
   return '<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8"><style>' +
-    '@page { size: A4 portrait; margin: 14mm; }' +
-    'body { font-family: Arial, Helvetica, sans-serif; color: #1e293b; font-size: 12px; line-height: 1.5; margin: 0; }' +
-    '.frame { border: 1px solid #cbd5e1; }' +
-    '.header { background-color: #0f2942; color: #ffffff; padding: 18px 22px; border-bottom: 4px solid #c59b27; }' +
-    '.logo-box { width: 68px; background: #ffffff; border-radius: 6px; padding: 6px; text-align: center; }' +
-    '.logo-box img { max-width: 56px; max-height: 64px; }' +
-    '.content { padding: 20px 24px; }' +
-    '.meta-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px 16px; margin-bottom: 16px; }' +
-    '.badge { display: inline-block; background: #dcfce7; color: #15803d; border: 1px solid #86efac; padding: 4px 10px; border-radius: 4px; font-weight: bold; font-size: 10px; }' +
-    '.sec { font-size: 12px; font-weight: bold; color: #0f2942; border-bottom: 2px solid #c59b27; padding-bottom: 4px; margin: 16px 0 10px 0; }' +
-    'table.data { width: 100%; border-collapse: collapse; }' +
-    'table.data td { padding: 7px 10px; border-bottom: 1px solid #f1f5f9; }' +
-    '.lbl { width: 35%; font-weight: bold; color: #475569; }' +
-    '.course-box { background: #fefce8; border: 1px solid #fde047; border-radius: 6px; padding: 12px 16px; }' +
-    '.notice { margin-top: 18px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 16px; }' +
-    '.footer { margin-top: 28px; border-top: 1px solid #e2e8f0; padding-top: 10px; text-align: center; font-size: 10px; color: #64748b; }' +
-    '</style></head><body><div class="frame">' +
-    '<div class="header"><table style="width:100%;border-collapse:collapse;"><tr>' +
-    '<td style="width:82px;vertical-align:middle;"><div class="logo-box">' +
-    (logoUri ? '<img src="' + logoUri + '" alt="IADEMO">' : '<strong>' + sigla + '</strong>') +
-    '</div></td>' +
-    '<td style="padding-left:14px;vertical-align:middle;">' +
-    '<div style="font-size:15px;font-weight:bold;">' + nomeIgreja + '</div>' +
-    '<div style="font-size:12px;color:#e2e8f0;margin-top:3px;">' + nomeDept + '</div>' +
-    '<div style="font-size:14px;font-weight:bold;color:#fde047;margin-top:5px;">COMPROVATIVO DE INSCRIÇÃO</div>' +
-    '</td></tr></table></div>' +
-    '<div class="content">' +
-    '<div class="meta-box"><table style="width:100%;border-collapse:collapse;"><tr>' +
-    '<td><div style="font-size:10px;color:#64748b;">NÚMERO DE INSCRIÇÃO</div><div style="font-size:18px;font-weight:bold;color:#0f2942;">' + escapeHtml_(r.idInscricao) + '</div></td>' +
-    '<td><div style="font-size:10px;color:#64748b;">DATA E HORA</div><div><strong>' + escapeHtml_(r.dataInscricao) + '</strong></div></td>' +
-    '<td style="text-align:right;"><span class="badge">' + escapeHtml_(r.estadoInscricao || 'INSCRIÇÃO REGISTADA') + '</span></td>' +
-    '</tr></table></div>' +
-    '<div class="sec">1. DADOS PESSOAIS DO CANDIDATO</div>' +
-    '<table class="data">' +
-    '<tr><td class="lbl">Nome Completo:</td><td>' + escapeHtml_(r.nomeCompleto) + '</td></tr>' +
-    '<tr><td class="lbl">Sexo:</td><td>' + escapeHtml_(r.sexo) + '</td></tr>' +
-    '<tr><td class="lbl">Idade:</td><td>' + escapeHtml_(r.idade) + ' anos</td></tr>' +
-    '<tr><td class="lbl">Classe / Nível:</td><td>' + escapeHtml_(r.classe) + '</td></tr>' +
-    '<tr><td class="lbl">Telefone:</td><td>' + telDisplay + '</td></tr>' +
-    '<tr><td class="lbl">Email:</td><td>' + emailDisplay + '</td></tr>' +
-    '</table>' +
-    '<div class="sec">2. DADOS DA FORMAÇÃO TEOLÓGICA</div>' +
-    '<div class="course-box">' +
-    '<div><strong>Curso Pretendido:</strong> ' + escapeHtml_(r.curso) + '</div>' +
-    '<div style="margin-top:6px;"><strong>Horário Escolhido:</strong> ' + escapeHtml_(r.horario) + '</div>' +
-    '</div>' +
-    '<div class="notice"><strong>INFORMAÇÃO IMPORTANTE</strong><p style="margin:6px 0 0 0;">' +
-    '• A sua inscrição foi registada com sucesso.<br>' +
-    '• Aguarde informações adicionais da secretaria sobre o início das aulas.<br>' +
-    '• Apresente este comprovativo na secretaria da Igreja sempre que solicitado.' +
-    '</p></div>' +
-    '<table style="width:100%;margin-top:42px;border-collapse:collapse;text-align:center;font-size:10px;color:#64748b;"><tr>' +
-    '<td style="width:50%;"><div style="border-top:1px solid #94a3b8;width:78%;margin:0 auto 6px auto;"></div>Assinatura do(a) Candidato(a)</td>' +
-    '<td style="width:50%;"><div style="border-top:1px solid #94a3b8;width:78%;margin:0 auto 6px auto;"></div>Carimbo / Visto da Secretaria IADEMO</td>' +
-    '</tr></table>' +
-    '<div class="footer">' + sigla + ' • ' + nomeDept + ' • Secretaria WhatsApp: ' + waDisplay + '<br>Código Oficial: ' + escapeHtml_(r.idInscricao) + '</div>' +
-    '</div></div></body></html>';
+    '@page { size: A4 portrait; margin: 16mm 18mm; }' +
+    'body { font-family: Arial, Helvetica, sans-serif; color: #0f172a; font-size: 11.5px; line-height: 1.5; margin: 0; background: #ffffff; }' +
+    '.top-bar { height: 4px; background-color: #0f2942; border-right: 45mm solid #c59b27; margin-bottom: 18px; }' +
+    '.kicker { font-size: 9px; font-weight: bold; color: #c59b27; letter-spacing: 1px; text-transform: uppercase; }' +
+    '.doc-title { font-size: 23px; font-weight: bold; color: #0f172a; margin: 4px 0 12px 0; }' +
+    '.meta-table td { padding: 2px 14px 2px 0; font-size: 10.5px; }' +
+    '.badge { display: inline-block; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 12px; font-weight: bold; font-size: 9.5px; }' +
+    '.divider { border: 0; border-top: 1px solid #e2e8f0; margin: 18px 0; }' +
+    '.col-heading { font-size: 9px; font-weight: bold; color: #64748b; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 5px; }' +
+    '.items { width: 100%; border-collapse: collapse; margin-top: 18px; }' +
+    '.items th { text-align: left; font-size: 9px; color: #64748b; text-transform: uppercase; padding: 0 0 8px 0; border-bottom: 2px solid #0f172a; }' +
+    '.items td { padding: 13px 0; border-bottom: 1px solid #e2e8f0; vertical-align: top; }' +
+    '.num { text-align: right; }' +
+    '.sum-wrap { width: 52%; margin-left: auto; margin-top: 12px; }' +
+    '.sum-tbl { width: 100%; border-collapse: collapse; }' +
+    '.sum-tbl td { padding: 4px 0; font-size: 10.5px; }' +
+    '.sum-tot td { border-top: 1px solid #e2e8f0; padding-top: 8px; font-weight: bold; font-size: 12.5px; color: #0f172a; }' +
+    '.terms { margin-top: 22px; background: #f8fafc; border-left: 3.5px solid #0f2942; padding: 12px 15px; font-size: 10px; color: #334155; }' +
+    '.verify { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 11px 13px; font-size: 9.5px; }' +
+    '.footer { margin-top: 28px; border-top: 1px solid #e2e8f0; padding-top: 10px; font-size: 9.5px; color: #64748b; }' +
+    '</style></head><body>' +
+    '<div class="top-bar"></div>' +
+    '<table style="width:100%;border-collapse:collapse;"><tr>' +
+    '<td style="vertical-align:top;">' +
+    '<div class="kicker">Documento Oficial de Inscrição • ' + sigla + '</div>' +
+    '<div class="doc-title">Comprovativo de Inscrição</div>' +
+    '<table class="meta-table">' +
+    '<tr><td style="color:#64748b;">Número do recibo</td><td><strong>' + escapeHtml_(r.idInscricao) + '</strong></td></tr>' +
+    '<tr><td style="color:#64748b;">Data de emissão</td><td>' + escapeHtml_(r.dataInscricao) + '</td></tr>' +
+    '<tr><td style="color:#64748b;">Chave de verificação</td><td style="font-family:monospace;">' + verifyCode + '</td></tr>' +
+    '</table></td>' +
+    '<td style="text-align:right;vertical-align:top;width:140px;">' +
+    (logoUri ? '<img src="' + logoUri + '" alt="IADEMO" style="max-height:82px;width:auto;"><br>' : '') +
+    '<div style="margin-top:8px;"><span class="badge">' + escapeHtml_(r.estadoInscricao || 'INSCRIÇÃO REGISTADA') + '</span></div>' +
+    '</td></tr></table>' +
+    '<hr class="divider">' +
+    '<table style="width:100%;border-collapse:collapse;"><tr>' +
+    '<td style="width:52%;vertical-align:top;padding-right:14px;">' +
+    '<div class="col-heading">Instituição Emissora</div>' +
+    '<div style="font-weight:bold;font-size:12px;">' + nomeEscola + '</div>' +
+    '<div>' + nomeDept + '</div>' +
+    '<div>' + nomeIgreja + '</div>' +
+    '<div style="color:#64748b;margin-top:4px;">WhatsApp Secretaria: ' + waDisplay + '</div>' +
+    '</td>' +
+    '<td style="width:48%;vertical-align:top;">' +
+    '<div class="col-heading">Candidato(a) Inscrito(a)</div>' +
+    '<div style="font-weight:bold;font-size:12px;">' + escapeHtml_(r.nomeCompleto) + '</div>' +
+    '<div>Habilitação / Classe: ' + escapeHtml_(r.classe) + '</div>' +
+    '<div>Perfil: ' + escapeHtml_(r.sexo) + ' • ' + escapeHtml_(r.idade) + ' anos</div>' +
+    '<div style="color:#64748b;margin-top:4px;">Telefone: ' + telDisplay + '<br>Email: ' + emailDisplay + '</div>' +
+    '</td></tr></table>' +
+    '<table class="items"><thead><tr>' +
+    '<th>Descrição do Nível &amp; Regime Lectivo</th><th>Duração</th><th class="num">Mensalidade</th><th class="num">Taxa Inscrição</th>' +
+    '</tr></thead><tbody><tr>' +
+    '<td><strong>' + escapeHtml_(r.curso) + ' — ' + nomeEscola + '</strong><br>' +
+    '<span style="color:#334155;">Período: ' + escapeHtml_(r.horario) + '</span><br>' +
+    '<span style="color:#64748b;font-size:10px;">' + escapeHtml_(meta.tipoEnsino) + ' • Requisito: ' + escapeHtml_(meta.requisito) + '</span></td>' +
+    '<td><strong>' + escapeHtml_(meta.duracao) + '</strong></td>' +
+    '<td class="num">' + escapeHtml_(meta.mensalidade) + '</td>' +
+    '<td class="num"><strong>' + escapeHtml_(meta.taxaInscricao) + '</strong></td>' +
+    '</tr></tbody></table>' +
+    '<div class="sum-wrap"><table class="sum-tbl">' +
+    '<tr><td style="color:#64748b;">Taxa regulamentar de inscrição</td><td class="num">' + escapeHtml_(meta.taxaInscricao) + '</td></tr>' +
+    '<tr><td style="color:#64748b;">Propina mensal de referência</td><td class="num">' + escapeHtml_(meta.mensalidade) + ' / mês</td></tr>' +
+    '<tr class="sum-tot"><td>Valor da Inscrição</td><td class="num">' + escapeHtml_(meta.taxaInscricao) + '</td></tr>' +
+    '</table></div>' +
+    '<div class="terms"><strong style="color:#0f2942;">CONDIÇÕES ACADÉMICAS &amp; INFORMAÇÕES DA SECRETARIA GERAL</strong><br>' +
+    '1. A sua inscrição foi registada oficialmente na ' + nomeEscola + ' (' + sigla + ').<br>' +
+    '2. Regime Modular: 1 módulo de 30 dias por mês (Fevereiro a Outubro), Férias em Julho e Dezembro e Graduações em Novembro.<br>' +
+    '3. Este comprovativo digital possui logotipo oficial e assinatura digital da Secretaria Geral, dispensando carimbo físico.</div>' +
+    '<table style="width:100%;border-collapse:collapse;margin-top:26px;"><tr>' +
+    '<td style="width:48%;vertical-align:bottom;"><div class="verify">' +
+    '<strong style="color:#0f2942;">VERIFICAÇÃO ELECTRÓNICA OFICIAL</strong><br>' +
+    '<span style="font-family:monospace;">ID: ' + escapeHtml_(r.idInscricao) + ' | KEY: ' + verifyCode + '</span><br>' +
+    '<span style="color:#64748b;">Autenticado com logotipo institucional e assinatura digital autorizada. Dispensa carimbo.</span></div></td>' +
+    '<td style="width:52%;vertical-align:bottom;text-align:center;">' +
+    (sigUri ? '<img src="' + sigUri + '" alt="Assinatura" style="max-height:46px;width:auto;display:block;margin:0 auto 2px auto;">' : '') +
+    '<div style="border-top:1px solid #94a3b8;width:82%;margin:0 auto 5px auto;"></div>' +
+    '<strong>' + secretario + '</strong><br>' +
+    '<span style="color:#334155;font-size:10px;">Secretário Geral da Escola</span><br>' +
+    '<span style="color:#64748b;font-size:9px;">' + nomeEscola + ' • ' + sigla + '</span></td></tr></table>' +
+    '<div class="footer">' + nomeIgreja + ' • ' + nomeDept + ' • WhatsApp: ' + waDisplay + '</div>' +
+    '</body></html>';
 }

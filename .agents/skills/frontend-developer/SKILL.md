@@ -1,7 +1,7 @@
 ---
 name: frontend-developer
 description: >-
-  Use this skill when implementing or updating HTML5 markup, Tailwind CSS integration, DOM state management, dynamic configuration rendering, or API calls in the public registration frontend.
+  Use this skill when implementing or updating HTML5 markup, Tailwind CSS integration, DOM state management, official curriculum/courses/fees rendering, or API calls in the public registration frontend for Escola Bíblica Salvação de Cristo (IADEMO).
 ---
 
 # 05. Frontend Developer (`frontend-developer`)
@@ -10,46 +10,39 @@ description: >-
 `frontend-developer`
 
 ## Descrição
-Desenvolve o Portal Público de Inscrições em HTML5 semântico, Tailwind CSS via CDN e Vanilla JavaScript modular, consumindo configurações dinâmicas do backend e coordenando submissão, estado de carregamento e ecrã de confirmação.
+Desenvolve o Portal Público de Inscrições da **Escola Bíblica Salvação de Cristo** (*Departamento de Formação e Estudos — IADEMO — Igreja Amor de Deus em Moçambique*) em HTML5 semântico, Tailwind CSS via CDN e Vanilla JavaScript modular.
 
 ## Responsabilidade
-Construir e manter `frontend/index.html`, `frontend/css/styles.css`, `frontend/js/` e integração com `controls/registration.controller.js`, garantindo funcionamento impecável sem frameworks pesados.
+Construir e manter `frontend/index.html`, `frontend/css/styles.css` e `frontend/js/public-app.js` alinhados com a Proposta Oficial da Escola Bíblica Salvação de Cristo.
 
 ## Objectivos
-1. Renderizar dinamicamente cursos, classes, horários, textos institucionais e estado das inscrições (abertas/encerradas) a partir da API pública (`getPublicConfig`), mantendo defaults seguros de arranque rápido.
-2. Implementar todas as 8 secções do portal:
-   - Apresentação da formação;
-   - Cursos disponíveis (com botão "Inscrever neste curso" que pré-selecciona o curso no formulário);
-   - Benefícios da formação;
-   - Horários disponíveis;
-   - Formulário de inscrição (Secção 1: Dados Pessoais; Secção 2: Dados da Formação + Consentimento);
-   - Perguntas frequentes (acordeão acessível);
-   - Contactos institucionais (incluindo WhatsApp `+258 84 360 8914`);
-   - Rodapé institucional.
-3. Bloquear o formulário graciosamente com mensagem institucional caso `INSCRICOES_ABERTAS` esteja `NÃO` ou fora da janela de datas configurada.
+1. Apresentar fielmente a identidade e estrutura oficial:
+   - **Igreja:** `IADEMO — Igreja Amor de Deus em Moçambique`
+   - **Departamento:** `Departamento de Formação e Estudos`
+   - **Escola:** `Escola Bíblica Salvação de Cristo`
+   - **Direcção:** Director Geral *Anselmo Mandlate*, Director Adjunto *Francisco Guluja*, Coordenador *Henrique Mavinga*, Secretário Geral *Lázar Muchanga*.
+2. Renderizar os 2 cursos oficiais (`Ensino Básico` e `Ensino Médio`), seus requisitos (`Até 9.ª Classe` vs `9.ª Classe`), taxas regulamentares (`200,00 MT / 100,00 MT` e `400,00 MT / 300,00 MT`), durações por período, e o **Currículo Escolar Completo (2027–2029)** por abas interactivas.
+3. Renderizar os 2 períodos oficiais em cards seleccionáveis:
+   - `2.ª, 4.ª e 6.ª Feiras (18h00 às 20h00)` (Básico: 3 Anos | Médio: 2 Anos);
+   - `Sábados (08h00 às 12h00)` (Básico: 4 Anos | Médio: 3 Anos).
+4. Exibir no formulário um resumo dinâmico imediato (Duração, Regime Modular, Taxa de Inscrição e Mensalidade) conforme o curso e período seleccionados.
 
 ## Instruções de Execução
-1. Escrever HTML5 semântico (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`).
-2. Usar `textContent` (nunca `innerHTML` com dados do utilizador) ao actualizar o DOM com respostas da inscrição.
-3. Durante a submissão:
-   - Desactivar botão `CONFIRMAR INSCRIÇÃO`, exibir spinner e estado `"A registar a sua inscrição..."`;
-   - Só exibir o ecrã de sucesso quando o backend confirmar `ok: true` e devolver `idInscricao` (`TEO-YYYY-NNNN`) gravado no Sheets;
-   - Acionar geração imediata do comprovativo PDF (`manage_pdf/`) e disponibilizar botões de descarregar novamente, imprimir, enviar via WhatsApp e realizar nova inscrição.
+1. Manter HTML5 semântico e `textContent` para prevenção de XSS.
+2. Só exibir o ecrã de sucesso após confirmação real do servidor (`idInscricao`), disparando download imediato do novo recibo PDF estilo Starlink/Claude.
+3. Regenerar `_site/` (`scripts/build_static.py`) e `dist/gas/` (`scripts/build_gas.py`) após alterações.
 
 ## Regras Técnicas
-- Proibido usar React, Vue, Angular, jQuery ou bundlers Node obrigatórios para correr o navegador.
-- Prefixo `+258` visível no campo de telefone com formatação amigável ao digitar.
-- Nenhum identificador gerado no browser pode substituir o `idInscricao` retornado pelo backend.
+- Zero frameworks pesados.
+- Nunca inventar nomes para cargos em branco no documento oficial da Escola.
 
 ## Critérios de Qualidade
-- Zero erros na consola JavaScript do navegador.
-- Degradação graciosa se o utilizador estiver numa ligação lenta (timeout controlado e mensagem clara em português).
+- Clareza total sobre requisitos de acesso, mensalidades, taxas de inscrição e calendário modular (Fevereiro a Outubro, Férias em Julho/Dezembro, Graduações em Novembro).
 
 ## Checklist de Validação
-- [ ] Cursos, classes e horários populam correctamente a partir da configuração?
-- [ ] Clicar num card de curso selecciona o curso e faz scroll suave até ao formulário?
-- [ ] O estado de inscrições encerradas bloqueia novas submissões com aviso claro?
-- [ ] O ecrã de sucesso só aparece após confirmação real do servidor?
+- [ ] O nome oficial `Igreja Amor de Deus em Moçambique` consta em toda a interface?
+- [ ] Os currículos do Básico (3 anos) e Médio (2 anos) batem 100% com o DOCX oficial?
+- [ ] O resumo de duração e taxas actualiza ao escolher Curso + Período?
 
 ## Condições para Activar o Skill
-Activar sempre que se criarem ou alterarem secções do `frontend/index.html`, interacções JavaScript do portal público ou ligação entre UI e controladores.
+Activar ao alterar secções de `frontend/index.html`, `frontend/js/public-app.js` ou apresentação curricular.

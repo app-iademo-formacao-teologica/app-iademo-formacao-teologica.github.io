@@ -1,7 +1,6 @@
 /**
  * Camada UTILS — Integração WhatsApp Oficial (+258 84 360 8914)
- * Gera links seguros wa.me sem dependências pagas, tanto para o Portal Público
- * como para o Painel do Administrador (1-clique para candidatos).
+ * Escola Bíblica Salvação de Cristo • Departamento de Formação e Estudos — IADEMO
  */
 (function (root) {
   'use strict';
@@ -30,8 +29,8 @@
     var phone = secretariatPhone || DEFAULT_SECRETARIAT_WA;
     var sigla = churchSigla || 'IADEMO';
     var msg = [
-      'A Paz do Senhor! Saudações à Secretaria de Formação Teológica (' + sigla + ').',
-      'Gostaria de obter informações sobre os Cursos de Formação em Teologia.'
+      'A Paz do Senhor! Saudações à Secretaria Geral da *Escola Bíblica Salvação de Cristo* (' + sigla + ' — Departamento de Formação e Estudos).',
+      'Gostaria de obter informações sobre as inscrições para os níveis de Ensino Básico e Ensino Médio.'
     ].join('\n');
     return buildWaLink(phone, msg);
   }
@@ -40,24 +39,29 @@
     var r = registration || {};
     var phone = secretariatPhone || DEFAULT_SECRETARIAT_WA;
     var sigla = churchSigla || 'IADEMO';
+    var meta = (root.IADEMO && root.IADEMO.Config && root.IADEMO.Config.resolveCourseAcademicMeta)
+      ? root.IADEMO.Config.resolveCourseAcademicMeta(r.curso, r.horario)
+      : {};
+
     var lines = [
-      '*CONFIRMAÇÃO DE INSCRIÇÃO — ' + sigla + '*',
-      'Departamento de Formação Teológica',
+      '*COMPROVATIVO DE INSCRIÇÃO — ' + sigla + '*',
+      '*Escola Bíblica Salvação de Cristo*',
+      'Departamento de Formação e Estudos',
       '----------------------------------',
       '*N.º de Inscrição:* ' + (r.idInscricao || ''),
-      '*Nome:* ' + (r.nomeCompleto || ''),
-      '*Curso:* ' + (r.curso || ''),
-      '*Horário:* ' + (r.horario || ''),
+      '*Candidato(a):* ' + (r.nomeCompleto || ''),
+      '*Nível / Curso:* ' + (r.curso || ''),
+      '*Período:* ' + (r.horario || ''),
+      meta.duracao ? ('*Duração:* ' + meta.duracao + ' (Regime Modular)') : '',
+      meta.taxaInscricao ? ('*Taxa de Inscrição:* ' + meta.taxaInscricao + ' | *Mensalidade:* ' + meta.mensalidade) : '',
       '*Estado:* ' + (r.estadoInscricao || 'INSCRIÇÃO REGISTADA'),
       '----------------------------------',
-      'Envio os dados da minha inscrição acabada de registar na plataforma online.'
-    ];
+      'Envio os dados da minha inscrição registada na plataforma oficial.'
+    ].filter(Boolean);
+
     return buildWaLink(phone, lines.join('\n'));
   }
 
-  /**
-   * Templates rápidos da Secretaria (Admin) -> Candidato
-   */
   function buildAdminToCandidateLink(candidate, templateKey, churchSigla) {
     var c = candidate || {};
     if (!c.telefone) return '';
@@ -66,37 +70,41 @@
     var id = c.idInscricao || '';
     var curso = c.curso || '';
     var horario = c.horario || '';
+    var meta = (root.IADEMO && root.IADEMO.Config && root.IADEMO.Config.resolveCourseAcademicMeta)
+      ? root.IADEMO.Config.resolveCourseAcademicMeta(curso, horario)
+      : {};
 
     var templates = {
       CONFIRMACAO: [
         'A Paz do Senhor, *' + nome + '*!',
-        'A Secretaria do Departamento de Formação Teológica da *' + sigla + '* confirma a recepção da sua inscrição:',
+        'A Secretaria Geral da *Escola Bíblica Salvação de Cristo* (*' + sigla + '* — Departamento de Formação e Estudos) confirma a recepção da sua inscrição:',
         '',
         '• *N.º:* ' + id,
-        '• *Curso:* ' + curso,
-        '• *Horário:* ' + horario,
+        '• *Nível / Curso:* ' + curso + (meta.duracao ? ' (' + meta.duracao + ')' : ''),
+        '• *Período:* ' + horario,
+        meta.taxaInscricao ? ('• *Taxa de Inscrição:* ' + meta.taxaInscricao + ' | *Mensalidade:* ' + meta.mensalidade) : '',
         '• *Estado actual:* ' + (c.estadoInscricao || 'INSCRIÇÃO REGISTADA'),
         '',
-        'Brevemente informaremos sobre a data de início das aulas. Deus o(a) abençoe!'
-      ].join('\n'),
+        'Agradecemos a sua candidatura. Deus o(a) abençoe!'
+      ].filter(Boolean).join('\n'),
 
       ADMISSAO: [
         'A Paz do Senhor, *' + nome + '*!',
-        'Temos o prazer de informar que a sua inscrição (*' + id + '*) no curso *' + curso + '* (' + horario + ') foi validada com o estado *ADMITIDO* pelo Departamento de Formação Teológica da *' + sigla + '*.',
+        'Informamos que a sua inscrição (*' + id + '*) no *' + curso + '* (' + horario + ') da *Escola Bíblica Salvação de Cristo — ' + sigla + '* foi validada com o estado *ADMITIDO*.',
         '',
-        'Por favor, apresente o seu comprovativo na Secretaria no primeiro dia de aulas.'
+        'Por favor, conserve o seu comprovativo assinado digitalmente para o início do módulo lectivo.'
       ].join('\n'),
 
       INICIO_AULAS: [
         'A Paz do Senhor, *' + nome + '*!',
-        'Lembramos que as aulas do curso *' + curso + '* (' + horario + ') da Formação Teológica (*' + sigla + '*) terão início brevemente.',
+        'A Secretaria Geral da *Escola Bíblica Salvação de Cristo (' + sigla + ')* recorda que as aulas do *' + curso + '* (' + horario + ') têm início no calendário modular de Fevereiro.',
         'Número da sua inscrição: *' + id + '*. Contamos com a sua presença!'
       ].join('\n'),
 
       REGULARIZACAO: [
         'A Paz do Senhor, *' + nome + '*!',
-        'Contactamos da Secretaria de Formação Teológica da *' + sigla + '* referente à sua inscrição *' + id + '* (' + curso + ').',
-        'Pedimos que entre em contacto connosco por esta via para confirmação de um detalhe do seu registo.'
+        'Contactamos da Secretaria Geral da *Escola Bíblica Salvação de Cristo (' + sigla + ')* referente à sua inscrição *' + id + '* (*' + curso + '*).',
+        'Solicitamos que responda por esta via para confirmação/regularização do seu processo de inscrição.'
       ].join('\n')
     };
 

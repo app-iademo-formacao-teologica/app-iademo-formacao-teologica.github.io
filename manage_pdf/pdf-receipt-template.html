@@ -4,170 +4,178 @@
   <meta charset="UTF-8">
   <title>Comprovativo de Inscrição — {{ID_INSCRICAO}}</title>
   <style>
-    @page { size: A4 portrait; margin: 14mm; }
+    @page { size: A4 portrait; margin: 16mm 18mm; }
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      color: #1e293b;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #0f172a;
       margin: 0;
       padding: 0;
-      font-size: 12px;
+      font-size: 11.5px;
       line-height: 1.5;
-    }
-    .frame {
-      border: 1px solid #cbd5e1;
-      padding: 0;
-    }
-    .header {
-      background-color: #0f2942;
-      color: #ffffff;
-      padding: 18px 22px;
-      border-bottom: 4px solid #c59b27;
-    }
-    .header-table { width: 100%; border-collapse: collapse; }
-    .logo-box {
-      width: 72px;
       background: #ffffff;
-      border-radius: 6px;
-      padding: 6px;
-      text-align: center;
     }
-    .logo-box img { max-width: 60px; max-height: 68px; }
-    .church-title { font-size: 16px; font-weight: bold; margin: 0 0 4px 0; }
-    .dept-title { font-size: 12px; color: #e2e8f0; margin: 0 0 6px 0; }
-    .doc-title { font-size: 14px; font-weight: bold; color: #fde047; margin: 0; letter-spacing: 0.5px; }
-    .content { padding: 20px 24px; }
-    .meta-box {
+    .top-bar { height: 4px; background: linear-gradient(90deg, #0f2942 78%, #c59b27 78%); margin-bottom: 18px; }
+    .kicker { font-size: 9px; font-weight: 700; color: #c59b27; letter-spacing: 1px; text-transform: uppercase; }
+    .doc-title { font-size: 24px; font-weight: 800; color: #0f172a; margin: 4px 0 12px 0; }
+    .meta-table td { padding: 2px 12px 2px 0; font-size: 11px; }
+    .meta-key { color: #64748b; }
+    .meta-val { color: #0f172a; font-weight: 600; }
+    .badge {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 9.5px;
+    }
+    .divider { border: 0; border-top: 1px solid #e2e8f0; margin: 18px 0; }
+    .col-heading { font-size: 9.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
+    .items-table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+    .items-table th {
+      text-align: left;
+      font-size: 9.5px;
+      color: #64748b;
+      text-transform: uppercase;
+      padding: 0 0 8px 0;
+      border-bottom: 2px solid #0f172a;
+    }
+    .items-table td { padding: 14px 0; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .num { text-align: right; }
+    .summary-wrap { width: 52%; margin-left: auto; margin-top: 14px; }
+    .summary-table { width: 100%; border-collapse: collapse; }
+    .summary-table td { padding: 4px 0; font-size: 11px; }
+    .summary-total td { border-top: 1px solid #e2e8f0; padding-top: 8px; font-weight: 800; font-size: 13px; color: #0f172a; }
+    .terms-box {
+      margin-top: 22px;
+      background: #f8fafc;
+      border-left: 3.5px solid #0f2942;
+      padding: 12px 16px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      color: #334155;
+    }
+    .auth-grid { width: 100%; border-collapse: collapse; margin-top: 28px; }
+    .verify-card {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 6px;
-      padding: 12px 16px;
-      margin-bottom: 18px;
-    }
-    .meta-table { width: 100%; border-collapse: collapse; }
-    .meta-label { font-size: 10px; color: #64748b; text-transform: uppercase; }
-    .meta-id { font-size: 18px; font-weight: bold; color: #0f2942; }
-    .badge {
-      display: inline-block;
-      background: #dcfce7;
-      color: #15803d;
-      border: 1px solid #86efac;
-      padding: 5px 10px;
-      border-radius: 4px;
-      font-weight: bold;
+      padding: 12px 14px;
       font-size: 10px;
     }
-    .section-title {
-      font-size: 12px;
-      font-weight: bold;
-      color: #0f2942;
-      border-bottom: 2px solid #c59b27;
-      padding-bottom: 4px;
-      margin: 16px 0 10px 0;
-    }
-    .data-table { width: 100%; border-collapse: collapse; }
-    .data-table td { padding: 7px 10px; border-bottom: 1px solid #f1f5f9; }
-    .data-table tr:nth-child(odd) { background: #f8fafc; }
-    .data-label { width: 34%; font-weight: bold; color: #475569; }
-    .course-box {
-      background: #fefce8;
-      border: 1px solid #fde047;
-      border-radius: 6px;
-      padding: 12px 16px;
-    }
-    .notice-box {
-      margin-top: 18px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 12px 16px;
-    }
-    .signatures { width: 100%; margin-top: 38px; border-collapse: collapse; }
-    .signatures td { width: 50%; text-align: center; padding-top: 26px; font-size: 10px; color: #64748b; }
-    .sig-line { border-top: 1px solid #94a3b8; width: 78%; margin: 0 auto 6px auto; }
+    .sig-box { text-align: center; }
+    .sig-box img { max-height: 48px; width: auto; display: block; margin: 0 auto 2px auto; }
+    .sig-line { border-top: 1px solid #94a3b8; width: 82%; margin: 0 auto 6px auto; }
     .footer {
-      margin-top: 22px;
+      margin-top: 28px;
       border-top: 1px solid #e2e8f0;
       padding-top: 10px;
-      text-align: center;
-      font-size: 10px;
+      font-size: 9.5px;
       color: #64748b;
     }
   </style>
 </head>
 <body>
-  <div class="frame">
-    <div class="header">
-      <table class="header-table">
-        <tr>
-          <td style="width:86px; vertical-align:middle;">
-            <div class="logo-box">
-              <img src="{{LOGO_DATA_URI}}" alt="Logotipo IADEMO">
-            </div>
-          </td>
-          <td style="padding-left:14px; vertical-align:middle;">
-            <div class="church-title">{{NOME_IGREJA}}</div>
-            <div class="dept-title">{{NOME_DEPARTAMENTO}}</div>
-            <div class="doc-title">COMPROVATIVO DE INSCRIÇÃO</div>
-          </td>
-        </tr>
-      </table>
-    </div>
-    <div class="content">
-      <div class="meta-box">
+  <div class="top-bar"></div>
+  <table style="width:100%;border-collapse:collapse;">
+    <tr>
+      <td style="vertical-align:top;">
+        <div class="kicker">Documento Oficial de Inscrição • {{SIGLA_IGREJA}}</div>
+        <div class="doc-title">Comprovativo de Inscrição</div>
         <table class="meta-table">
-          <tr>
-            <td>
-              <div class="meta-label">Número de Inscrição</div>
-              <div class="meta-id">{{ID_INSCRICAO}}</div>
-            </td>
-            <td>
-              <div class="meta-label">Data e Hora</div>
-              <div><strong>{{DATA_INSCRICAO}}</strong></div>
-            </td>
-            <td style="text-align:right;">
-              <span class="badge">{{ESTADO_INSCRICAO}}</span>
-            </td>
-          </tr>
+          <tr><td class="meta-key">Número do recibo</td><td class="meta-val">{{ID_INSCRICAO}}</td></tr>
+          <tr><td class="meta-key">Data de emissão</td><td>{{DATA_INSCRICAO}}</td></tr>
+          <tr><td class="meta-key">Chave de verificação</td><td style="font-family:monospace;">{{VERIFY_CODE}}</td></tr>
         </table>
-      </div>
+      </td>
+      <td style="text-align:right;vertical-align:top;width:140px;">
+        <img src="{{LOGO_DATA_URI}}" alt="IADEMO" style="max-height:84px;width:auto;"><br>
+        <div style="margin-top:10px;"><span class="badge">{{ESTADO_INSCRICAO}}</span></div>
+      </td>
+    </tr>
+  </table>
 
-      <div class="section-title">1. DADOS PESSOAIS DO CANDIDATO</div>
-      <table class="data-table">
-        <tr><td class="data-label">Nome Completo:</td><td>{{NOME_COMPLETO}}</td></tr>
-        <tr><td class="data-label">Sexo:</td><td>{{SEXO}}</td></tr>
-        <tr><td class="data-label">Idade:</td><td>{{IDADE}} anos</td></tr>
-        <tr><td class="data-label">Classe / Nível:</td><td>{{CLASSE}}</td></tr>
-        <tr><td class="data-label">Telefone:</td><td>{{TELEFONE}}</td></tr>
-        <tr><td class="data-label">Email:</td><td>{{EMAIL}}</td></tr>
-      </table>
+  <hr class="divider">
 
-      <div class="section-title">2. DADOS DA FORMAÇÃO TEOLÓGICA</div>
-      <div class="course-box">
-        <div><strong>Curso Pretendido:</strong> {{CURSO}}</div>
-        <div style="margin-top:6px;"><strong>Horário Escolhido:</strong> {{HORARIO}}</div>
-      </div>
+  <table style="width:100%;border-collapse:collapse;">
+    <tr>
+      <td style="width:52%;vertical-align:top;padding-right:16px;">
+        <div class="col-heading">Instituição Emissora</div>
+        <div style="font-weight:700;font-size:12.5px;">{{NOME_ESCOLA}}</div>
+        <div>{{NOME_DEPARTAMENTO}}</div>
+        <div>{{NOME_IGREJA}}</div>
+        <div style="color:#64748b;margin-top:4px;">WhatsApp Secretaria: {{WHATSAPP_SECRETARIA}}</div>
+      </td>
+      <td style="width:48%;vertical-align:top;">
+        <div class="col-heading">Candidato(a) Inscrito(a)</div>
+        <div style="font-weight:700;font-size:12.5px;">{{NOME_COMPLETO}}</div>
+        <div>Habilitação / Classe: {{CLASSE}}</div>
+        <div>Perfil: {{SEXO}} • {{IDADE}} anos</div>
+        <div style="color:#64748b;margin-top:4px;">Telefone: {{TELEFONE}} | Email: {{EMAIL}}</div>
+      </td>
+    </tr>
+  </table>
 
-      <div class="notice-box">
-        <strong>INFORMAÇÃO IMPORTANTE</strong>
-        <p style="margin:6px 0 0 0;">
-          • A sua inscrição foi registada com sucesso.<br>
-          • Aguarde informações adicionais da secretaria sobre o início das aulas.<br>
-          • Apresente este comprovativo na secretaria da Igreja sempre que solicitado.
-        </p>
-      </div>
+  <table class="items-table">
+    <thead>
+      <tr>
+        <th>Descrição do Nível &amp; Regime Lectivo</th>
+        <th>Duração</th>
+        <th class="num">Mensalidade</th>
+        <th class="num">Taxa Inscrição</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <strong>{{CURSO}} — {{NOME_ESCOLA}}</strong><br>
+          <span style="color:#334155;">Período: {{HORARIO}}</span><br>
+          <span style="color:#64748b;font-size:10px;">Modular (1 módulo de 30 dias/mês) • Requisito: {{REQUISITO}}</span>
+        </td>
+        <td><strong>{{DURACAO}}</strong></td>
+        <td class="num">{{MENSALIDADE}}</td>
+        <td class="num"><strong>{{TAXA_INSCRICAO}}</strong></td>
+      </tr>
+    </tbody>
+  </table>
 
-      <table class="signatures">
-        <tr>
-          <td><div class="sig-line"></div>Assinatura do(a) Candidato(a)</td>
-          <td><div class="sig-line"></div>Carimbo / Visto da Secretaria IADEMO</td>
-        </tr>
-      </table>
+  <div class="summary-wrap">
+    <table class="summary-table">
+      <tr><td style="color:#64748b;">Taxa regulamentar de inscrição</td><td class="num">{{TAXA_INSCRICAO}}</td></tr>
+      <tr><td style="color:#64748b;">Propina mensal de referência</td><td class="num">{{MENSALIDADE}} / mês</td></tr>
+      <tr class="summary-total"><td>Valor da Inscrição</td><td class="num">{{TAXA_INSCRICAO}}</td></tr>
+    </table>
+  </div>
 
-      <div class="footer">
-        {{SIGLA_IGREJA}} • {{NOME_DEPARTAMENTO}} • Secretaria WhatsApp: {{WHATSAPP_SECRETARIA}}<br>
-        Documento arquivado oficialmente • Código: {{ID_INSCRICAO}}
-      </div>
-    </div>
+  <div class="terms-box">
+    <strong style="color:#0f2942;">CONDIÇÕES ACADÉMICAS &amp; INFORMAÇÕES DA SECRETARIA GERAL</strong><br>
+    1. A sua inscrição foi registada oficialmente na {{NOME_ESCOLA}} ({{SIGLA_IGREJA}}).<br>
+    2. Regime Modular: 1 módulo de 30 dias por mês (Fevereiro a Outubro), Férias em Julho e Dezembro e Graduações em Novembro.<br>
+    3. Este comprovativo digital possui logotipo oficial e assinatura digital da Secretaria Geral, dispensando carimbo físico.
+  </div>
+
+  <table class="auth-grid">
+    <tr>
+      <td style="width:48%;vertical-align:bottom;">
+        <div class="verify-card">
+          <strong style="color:#0f2942;">VERIFICAÇÃO ELECTRÓNICA OFICIAL</strong><br>
+          <span style="font-family:monospace;">ID: {{ID_INSCRICAO}} | KEY: {{VERIFY_CODE}}</span><br>
+          <span style="color:#64748b;">Autenticado com logotipo institucional e assinatura digital autorizada. Dispensa carimbo.</span>
+        </div>
+      </td>
+      <td style="width:52%;vertical-align:bottom;" class="sig-box">
+        <img src="{{SIGNATURE_DATA_URI}}" alt="Assinatura Lázar Muchanga">
+        <div class="sig-line"></div>
+        <strong>{{SECRETARIO_GERAL}}</strong><br>
+        <span style="color:#334155;font-size:10.5px;">Secretário Geral da Escola</span><br>
+        <span style="color:#64748b;font-size:9.5px;">{{NOME_ESCOLA}} • {{SIGLA_IGREJA}}</span>
+      </td>
+    </tr>
+  </table>
+
+  <div class="footer">
+    {{NOME_IGREJA}} • {{NOME_DEPARTAMENTO}} • WhatsApp: {{WHATSAPP_SECRETARIA}}
   </div>
 </body>
 </html>

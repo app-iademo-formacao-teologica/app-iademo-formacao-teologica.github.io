@@ -67,7 +67,7 @@ function setupProject() {
     setScriptProp_('ADMIN_ACCESS_PIN', adminPin);
   }
 
-  CacheService.getScriptCache().remove('public_settings_map_v1');
+  CacheService.getScriptCache().remove('public_settings_map_v2');
   logOperation_('SETUP_PROJECT', 'SISTEMA', 'SUCESSO', 'Infraestrutura inicializada com sucesso');
 
   var summary = [
@@ -164,7 +164,7 @@ function seedDefaultSettingsIfEmpty_(cfgSheet) {
 
 function getSettingsMap_() {
   var cache = CacheService.getScriptCache();
-  var cached = cache.get('public_settings_map_v1');
+  var cached = cache.get('public_settings_map_v2');
   if (cached) {
     try {
       return JSON.parse(cached);
@@ -180,11 +180,48 @@ function getSettingsMap_() {
     if (!sheet || sheet.getLastRow() <= 1) return map;
 
     var data = sheet.getRange(2, 1, sheet.getLastRow() - 1, 2).getValues();
+    var needsMigration = {};
     data.forEach(function (row) {
       var k = String(row[0] || '').trim();
-      if (k) map[k] = String(row[1] === null || row[1] === undefined ? '' : row[1]).trim();
+      var v = String(row[1] === null || row[1] === undefined ? '' : row[1]).trim();
+      if (k) map[k] = v;
     });
-    cache.put('public_settings_map_v1', JSON.stringify(map), 120);
+
+    // Migração automática transparente de seeds antigos (v1.0 -> Proposta Oficial Escola Bíblica)
+    if (map.NOME_IGREJA && map.NOME_IGREJA.indexOf('Assemb') !== -1) {
+      map.NOME_IGREJA = APP_CONSTANTS.DEFAULTS.NOME_IGREJA;
+      needsMigration.NOME_IGREJA = map.NOME_IGREJA;
+    }
+    if (map.NOME_DEPARTAMENTO === 'Departamento de Formação Teológica') {
+      map.NOME_DEPARTAMENTO = APP_CONSTANTS.DEFAULTS.NOME_DEPARTAMENTO;
+      needsMigration.NOME_DEPARTAMENTO = map.NOME_DEPARTAMENTO;
+    }
+    if (map.CURSOS_DISPONIVEIS && map.CURSOS_DISPONIVEIS.indexOf('Teologia Básica | Introdução Bíblica') === 0) {
+      map.CURSOS_DISPONIVEIS = APP_CONSTANTS.DEFAULTS.CURSOS_DISPONIVEIS;
+      needsMigration.CURSOS_DISPONIVEIS = map.CURSOS_DISPONIVEIS;
+    }
+    if (map.CLASSES_DISPONIVEIS && map.CLASSES_DISPONIVEIS.indexOf('7.ª a 10.ª Classe') === 0) {
+      map.CLASSES_DISPONIVEIS = APP_CONSTANTS.DEFAULTS.CLASSES_DISPONIVEIS;
+      needsMigration.CLASSES_DISPONIVEIS = map.CLASSES_DISPONIVEIS;
+    }
+    if (map.HORARIOS_DISPONIVEIS && map.HORARIOS_DISPONIVEIS.indexOf('Meio da semana (18h00 às 20h00)') === 0) {
+      map.HORARIOS_DISPONIVEIS = APP_CONSTANTS.DEFAULTS.HORARIOS_DISPONIVEIS;
+      needsMigration.HORARIOS_DISPONIVEIS = map.HORARIOS_DISPONIVEIS;
+    }
+    if (!map.NOME_ESCOLA) {
+      map.NOME_ESCOLA = APP_CONSTANTS.DEFAULTS.NOME_ESCOLA;
+      needsMigration.NOME_ESCOLA = map.NOME_ESCOLA;
+    }
+    if (!map.SECRETARIO_GERAL) {
+      map.SECRETARIO_GERAL = APP_CONSTANTS.DEFAULTS.SECRETARIO_GERAL;
+      needsMigration.SECRETARIO_GERAL = map.SECRETARIO_GERAL;
+    }
+
+    if (Object.keys(needsMigration).length > 0) {
+      saveSettingsMap_(needsMigration, 'Auto-Migração Proposta Oficial');
+    }
+
+    cache.put('public_settings_map_v2', JSON.stringify(map), 120);
   } catch (err) {
     Logger.log('Aviso ao ler CONFIGURACOES: ' + err);
   }
@@ -216,7 +253,7 @@ function saveSettingsMap_(updates, operatorLabel) {
     }
   });
 
-  CacheService.getScriptCache().remove('public_settings_map_v1');
+  CacheService.getScriptCache().remove('public_settings_map_v2');
   logAdminAudit_(operatorLabel, 'UPDATE_CONFIG', 'CONFIGURACOES', 'Parâmetros institucionais actualizados');
 }
 

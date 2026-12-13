@@ -1,5 +1,5 @@
 ---
-description: Regras globais de arquitectura limpa, segurança, privacidade e identidade institucional do projecto IADEMO — Plataforma de Inscrições para Formação Teológica.
+description: Regras globais de arquitectura limpa, segurança, privacidade e identidade institucional do projecto IADEMO — Escola Bíblica Salvação de Cristo (Departamento de Formação e Estudos).
 ---
 
 # Regras Globais do Projecto — Plataforma de Inscrições IADEMO
@@ -21,7 +21,11 @@ Toda alteração no projecto deve respeitar a separação estrita de responsabil
 ## 2. Identidade Institucional e Privacidade do Administrador
 - **Conta técnica proprietária (Backend/Google):** `lazarjeremias@gmail.com` (apenas no backend `Config.gs` / `ScriptProperties`).
 - **PROIBIÇÃO ABSOLUTA:** Nunca exibir `lazarjeremias@gmail.com` no HTML público, no JavaScript público, nos comprovativos PDF, nas mensagens WhatsApp nem em respostas públicas da API.
-- **Identidade apresentada ao candidato:** `IADEMO — Formação Teológica` (configurável na folha `CONFIGURACOES`).
+- **Identidade apresentada ao candidato:**
+  - **Igreja:** `IADEMO — Igreja Amor de Deus em Moçambique`
+  - **Departamento:** `Departamento de Formação e Estudos`
+  - **Escola:** `Escola Bíblica Salvação de Cristo`
+  - **Secretário Geral da Escola (consta no recibo PDF com assinatura digital):** `Lázar Muchanga`
 - **WhatsApp Institucional:** `+258 84 360 8914` (`258843608914`), configurável em `CONFIGURACOES`.
 
 ## 3. Restrições Técnicas e Zero Alucinação

@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   qa-and-build:
-    name: Executar 25 Testes QA & Build GAS
+    name: Executar Suite QA (28 Testes) & Build GAS
     runs-on: ubuntu-latest
     steps:
       - name: Checkout do código

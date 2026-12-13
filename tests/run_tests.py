@@ -47,11 +47,11 @@ def make_valid_payload(**overrides) -> dict:
         "nomeCompleto": "João Mateus Mondlane",
         "sexo": "Masculino",
         "idade": 25,
-        "classe": "Ensino Técnico/Superior",
+        "classe": "10.ª a 12.ª Classe",
         "telefone": "84 360 8914",
         "email": "joao.mondlane@exemplo.org.mz",
-        "curso": "Teologia Básica",
-        "horario": "Meio da semana (18h00 às 20h00)",
+        "curso": "Ensino Básico",
+        "horario": "2.ª, 4.ª e 6.ª Feiras (18h00 – 20h00)",
         "consentimento": True,
         "website_url": "",
     }
@@ -370,6 +370,82 @@ def run_all_tests() -> int:
             "TC-24: Bundle dist/gas/ contém todos os 14 ficheiros prontos para deploy no Apps Script",
             len(missing_gas) == 0,
             f"missing={missing_gas}",
+        )
+
+        # Reabrir inscrições para validar requisitos académicos do Ensino Médio (TC-25)
+        dev_server.handle_admin_action(
+            {
+                "subAction": "updateConfig",
+                "sessionToken": tok,
+                "data": {"settings": {"INSCRICOES_ABERTAS": "SIM"}},
+            }
+        )
+        res_medio_fail = dev_server.handle_submit_registration(
+            make_valid_payload(
+                nomeCompleto="Carlos Alberto Tembe",
+                classe="Até 8.ª Classe",
+                curso="Ensino Médio",
+                telefone="841119988",
+            )
+        )
+        res_medio_ok = dev_server.handle_submit_registration(
+            make_valid_payload(
+                nomeCompleto="Carlos Alberto Tembe",
+                classe="9.ª Classe",
+                curso="Ensino Médio",
+                horario="Sábados (08h00 – 12h00)",
+                telefone="841119988",
+            )
+        )
+        tr.check(
+            "TC-25: Regra de acesso da Escola Bíblica — Ensino Médio bloqueia < 9.ª Classe e aceita >= 9.ª Classe",
+            (res_medio_fail["ok"] is False and "curso" in res_medio_fail.get("errors", {}))
+            and res_medio_ok["ok"] is True,
+            f"fail={res_medio_fail}, ok={res_medio_ok}",
+        )
+
+        # TC-26: Verificação de Identidade Oficial (Igreja Amor de Deus em Moçambique / zero 'Assembleia')
+        code_files_to_scan = [
+            ROOT / "config" / "app.config.js",
+            ROOT / "db" / "seed_config.json",
+            ROOT / "frontend" / "index.html",
+            ROOT / "frontend" / "js" / "public-app.js",
+            ROOT / "admin" / "index.html",
+            ROOT / "admin" / "js" / "admin-app.js",
+            ROOT / "manage_pdf" / "pdf-receipt-client.js",
+            ROOT / "manage_pdf" / "pdf-receipt-template.html",
+            ROOT / "backend" / "Config.gs",
+            ROOT / "backend" / "PDF.gs",
+            ROOT / "backend" / "Email.gs",
+            ROOT / "dist" / "gas" / "IndexView.html",
+            ROOT / "dist" / "gas" / "AdminView.html",
+        ]
+        bad_name_files = [
+            p.relative_to(ROOT).as_posix()
+            for p in code_files_to_scan
+            if p.exists() and "Assembleia" in p.read_text(encoding="utf-8")
+        ]
+        cfg_txt = (ROOT / "config" / "app.config.js").read_text(encoding="utf-8")
+        tr.check(
+            "TC-26: Identidade oficial exacta (Igreja Amor de Deus em Moçambique, Dep. Formação e Estudos, Escola Bíblica Salvação de Cristo)",
+            len(bad_name_files) == 0
+            and "Igreja Amor de Deus em Moçambique" in cfg_txt
+            and "Departamento de Formação e Estudos" in cfg_txt
+            and "Escola Bíblica Salvação de Cristo" in cfg_txt,
+            f"bad_name_files={bad_name_files}",
+        )
+
+        # TC-27: Assinatura Digital de Lázar Muchanga presente no PDF e ausência total de Carimbo
+        pdf_client_txt = (ROOT / "manage_pdf" / "pdf-receipt-client.js").read_text(encoding="utf-8")
+        pdf_server_txt = (ROOT / "backend" / "PDF.gs").read_text(encoding="utf-8")
+        sig_data_txt = (ROOT / "manage_pdf" / "logo-data.js").read_text(encoding="utf-8")
+        tr.check(
+            "TC-27: Recibo PDF inclui assinatura digital de Lázar Muchanga e remove espaço de Carimbo",
+            "Lázar Muchanga" in pdf_client_txt
+            and "SignatureData" in sig_data_txt
+            and "IADEMO_SIGNATURE_DATA_URI" in (ROOT / "backend" / "LogoData.gs").read_text(encoding="utf-8")
+            and "Carimbo / Visto" not in pdf_client_txt
+            and "Carimbo / Visto" not in pdf_server_txt,
         )
 
     finally:

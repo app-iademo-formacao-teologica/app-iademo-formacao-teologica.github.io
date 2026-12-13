@@ -193,14 +193,25 @@
     var courseRes = validateSelection(
       p.curso,
       opts.allowedCourses || null,
-      'Seleccione o curso pretendido.'
+      'Seleccione o curso / nível pretendido.'
     );
     if (!courseRes.valid) errors.curso = courseRes.error;
+
+    // Regra oficial da Escola Bíblica Salvação de Cristo:
+    // Ensino Médio exige requisito mínimo de 9.ª Classe concluída.
+    if (
+      courseRes.valid &&
+      classRes.valid &&
+      (courseRes.value === 'Ensino Médio' || courseRes.value === 'Ensino Medio') &&
+      classRes.value === 'Até 8.ª Classe'
+    ) {
+      errors.curso = 'Para o Ensino Médio é exigido o requisito mínimo da 9.ª Classe concluída. Seleccione o Ensino Básico ou actualize a sua classe.';
+    }
 
     var scheduleRes = validateSelection(
       p.horario,
       opts.allowedSchedules || null,
-      'Seleccione um horário.'
+      'Seleccione um período / horário.'
     );
     if (!scheduleRes.valid) errors.horario = scheduleRes.error;
 

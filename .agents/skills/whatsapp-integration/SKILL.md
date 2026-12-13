@@ -17,7 +17,7 @@ Oferecer integração WhatsApp imediata, gratuita, sem dependências pagas nem b
 
 ## Objectivos
 1. **Portal Público (`frontend/`):**
-   - Botão institucional de contacto com a Secretaria via WhatsApp (`+258 84 360 8914`) com mensagem pré-preenchida de pedido de esclarecimento sobre os cursos de Formação Teológica.
+   - Botão institucional de contacto com a Secretaria Geral da **Escola Bíblica Salvação de Cristo** (*Departamento de Formação e Estudos — IADEMO*) via WhatsApp (`+258 84 360 8914`).
 2. **Ecrã de Sucesso Pós-Inscrição:**
    - Botão **"Enviar Confirmação para o WhatsApp da Secretaria"** que gera link `https://wa.me/258843608914?text=...` contendo os dados oficiais registados (`ID_INSCRICAO`, Nome, Curso, Horário, Estado `INSCRIÇÃO REGISTADA`), facilitando o atendimento imediato mesmo para candidatos sem email!
 3. **Painel do Administrador (`admin/`):**

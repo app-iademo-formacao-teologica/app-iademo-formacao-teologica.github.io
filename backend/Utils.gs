@@ -143,13 +143,18 @@ function validateRegistrationServer_(payload, publicCfg) {
   var curso = cleanText_(p.curso);
   var allowedCourses = (publicCfg && publicCfg.cursos) || [];
   if (!curso || (allowedCourses.length > 0 && allowedCourses.indexOf(curso) === -1)) {
-    errors.curso = 'Seleccione o curso pretendido.';
+    errors.curso = 'Seleccione o curso / nível pretendido.';
+  }
+
+  // Regra oficial da Escola Bíblica Salvação de Cristo: Ensino Médio exige 9.ª Classe
+  if (!errors.curso && !errors.classe && (curso === 'Ensino Médio' || curso === 'Ensino Medio') && classe === 'Até 8.ª Classe') {
+    errors.curso = 'Para o Ensino Médio é exigido o requisito mínimo da 9.ª Classe concluída. Seleccione o Ensino Básico ou actualize a sua classe.';
   }
 
   var horario = cleanText_(p.horario);
   var allowedSchedules = (publicCfg && publicCfg.horarios) || [];
   if (!horario || (allowedSchedules.length > 0 && allowedSchedules.indexOf(horario) === -1)) {
-    errors.horario = 'Seleccione um horário.';
+    errors.horario = 'Seleccione um período / horário.';
   }
 
   var consentOk = p.consentimento === true || p.consentimento === 'true' || p.consentimento === 'SIM';

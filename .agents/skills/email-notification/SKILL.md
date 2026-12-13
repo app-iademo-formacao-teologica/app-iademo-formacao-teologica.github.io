@@ -17,9 +17,9 @@ Enviar emails HTML institucionais quando o candidato fornecer endereço electró
 
 ## Objectivos
 1. Enviar email HTML elegante com:
-   - **Remetente (Display Name):** `IADEMO | Formação Teológica`
-   - **Assunto:** `Confirmação de Inscrição — Formação Teológica`
-   - **Corpo:** Saudação institucional, `Número de inscrição`, `Curso`, `Horário`, indicação do PDF em anexo, contacto WhatsApp da secretaria (`+258 84 360 8914`) e assinatura `Departamento de Formação Teológica — IADEMO`.
+   - **Remetente (Display Name):** `IADEMO | Escola Bíblica Salvação de Cristo`
+   - **Assunto:** `Confirmação de Inscrição — Escola Bíblica Salvação de Cristo (IADEMO)`
+   - **Corpo:** Saudação institucional, `Número de inscrição`, `Curso / Nível`, `Período / Horário`, indicação do PDF em anexo, contacto WhatsApp da secretaria (`+258 84 360 8914`) e assinatura `Secretaria Geral — Escola Bíblica Salvação de Cristo | Departamento de Formação e Estudos (IADEMO)`.
    - **Anexo:** `Comprovativo_TEO-YYYY-NNNN.pdf`.
 2. Suportar nativamente **Alias Institucional (`SEND_AS_ALIAS`)**:
    - Se um alias verificado (ex.: `formacao.iademo@gmail.com` ou `inscricoes@iademo.org`) estiver configurado em `Gmail -> Definições -> Contas -> Enviar correio como` e definido em `CONFIGURACOES` / `Config.gs`, `Email.gs` verifica `GmailApp.getAliases()` e envia usando `from: alias`, ocultando totalmente `lazarjeremias@gmail.com` até nos cabeçalhos `From` visíveis ao destinatário!

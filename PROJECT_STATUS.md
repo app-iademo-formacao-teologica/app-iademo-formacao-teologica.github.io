@@ -1,9 +1,9 @@
 # Estado do Projecto (`PROJECT_STATUS.md`)
 
-**Projecto:** Plataforma de Inscrições — Formação Teológica IADEMO  
+**Projecto:** Plataforma de Inscrições — Escola Bíblica Salvação de Cristo (Departamento de Formação e Estudos — IADEMO — Igreja Amor de Deus em Moçambique)  
 **Orquestrador:** `.agents/skills/project-orchestrator/SKILL.md`  
-**Última Actualização:** 2026-12-05  
-**Fase Actual:** FASE 12 CONCLUÍDA (Código-Fonte Completo, Bundle GAS Compilado, 25/25 Testes QA Aprovados — Pronto para Execução de `setupProject()` e Deploy na Conta Google do Administrador)
+**Última Actualização:** 2026-12-13  
+**Fase Actual:** VERSÃO OFICIAL v2.0 PUBLICADA (Currículo & Taxas Reais da Proposta Oficial `.docx`, Recibo PDF Estilo Starlink/Claude com Assinatura Digital do Secretário Geral Lázar Muchanga, 28/28 Testes QA Aprovados)
 
 ---
 

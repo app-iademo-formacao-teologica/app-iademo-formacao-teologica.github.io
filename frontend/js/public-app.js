@@ -1,11 +1,12 @@
 /**
- * Portal Público — Ligação de Interface DOM com Controladores e Módulos (Clean Architecture)
+ * Portal Público — Escola Bíblica Salvação de Cristo (Departamento de Formação e Estudos — IADEMO)
  */
 (function () {
   'use strict';
 
   var state = {
     config: window.IADEMO.Config.cloneDefaultConfig(),
+    activeCurriculumId: 'ensino-basico',
     lastConfirmedRegistration: null
   };
 
@@ -32,11 +33,19 @@
 
   function renderInstitutionalTexts(cfg) {
     var inst = cfg.instituicao || {};
-    if (el('headerChurchName')) el('headerChurchName').textContent = inst.nomeIgreja || 'IADEMO';
-    if (el('footerChurchName')) el('footerChurchName').textContent = inst.nomeIgreja || 'IADEMO';
-    if (el('headerDeptName')) el('headerDeptName').textContent = inst.departamento || 'Departamento de Formação Teológica';
-    if (el('heroYear')) el('heroYear').textContent = String(inst.anoReferencia || new Date().getFullYear());
-    if (el('contactLocation')) el('contactLocation').textContent = inst.localizacao || '';
+    var schoolName = inst.escola || 'Escola Bíblica Salvação de Cristo';
+    var churchName = inst.nomeIgreja || 'IADEMO — Igreja Amor de Deus em Moçambique';
+    var deptName = inst.departamento || 'Departamento de Formação e Estudos';
+
+    if (el('headerSchoolName')) el('headerSchoolName').textContent = schoolName;
+    if (el('headerChurchName')) el('headerChurchName').textContent = churchName;
+    if (el('headerDeptName')) el('headerDeptName').textContent = deptName;
+    if (el('heroChurchKicker')) el('heroChurchKicker').textContent = churchName;
+    if (el('heroMainTitle')) el('heroMainTitle').textContent = schoolName.toUpperCase();
+    if (el('footerSchoolName')) el('footerSchoolName').textContent = schoolName + ' • ' + deptName;
+    if (el('footerChurchName')) el('footerChurchName').textContent = churchName;
+    if (el('contactLocation')) el('contactLocation').textContent = inst.localizacao || (schoolName + ' • ' + deptName + ' — ' + churchName);
+    if (el('contactSecretaryName')) el('contactSecretaryName').textContent = inst.secretarioGeral || 'Lázar Muchanga';
 
     var waFormatted = inst.whatsappFormatado || window.IADEMO.Validators.formatMozPhoneDisplay(inst.whatsappSecretaria || '+258843608914');
     var waInquiryUrl = window.IADEMO.WhatsApp.buildPublicInquiryLink(inst.whatsappSecretaria, inst.sigla);
@@ -55,18 +64,42 @@
     var isOpen = window.IADEMO.RegistrationController.isRegistrationWindowOpen(cfg);
     if (!isOpen) {
       el('heroStatusDot').className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
-      el('heroCycleBadge').textContent = 'Inscrições Encerradas • Ciclo ' + (inst.anoReferencia || '');
+      el('heroCycleBadge').textContent = 'Inscrições Encerradas • ' + deptName;
       el('registrationFormCard').classList.add('hidden');
       el('closedRegistrationsMessage').textContent = cfg.inscricoes.mensagemEncerramento;
       el('closedRegistrationsCard').classList.remove('hidden');
     } else {
       el('heroStatusDot').className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-      el('heroCycleBadge').textContent = 'Inscrições Abertas • Ciclo Formativo ' + (inst.anoReferencia || '');
+      el('heroCycleBadge').textContent = 'Inscrições Abertas • ' + deptName;
       el('closedRegistrationsCard').classList.add('hidden');
       if (!state.lastConfirmedRegistration) {
         el('registrationFormCard').classList.remove('hidden');
       }
     }
+  }
+
+  function renderLeadership(cfg) {
+    var grid = el('leadershipGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    var list = (cfg.instituicao && cfg.instituicao.direccao) || [];
+    list.forEach(function (member) {
+      var card = document.createElement('div');
+      card.className = 'bg-white rounded-xl border border-slate-200 p-4 shadow-sm';
+      var org = document.createElement('p');
+      org.className = 'text-[11px] font-bold uppercase tracking-wider text-gold-600';
+      org.textContent = member.orgao || 'Direcção';
+      var name = document.createElement('p');
+      name.className = 'font-bold text-navy-900 text-sm sm:text-base mt-1';
+      name.textContent = member.nome;
+      var role = document.createElement('p');
+      role.className = 'text-xs text-slate-600 mt-0.5';
+      role.textContent = member.cargo;
+      card.appendChild(org);
+      card.appendChild(name);
+      card.appendChild(role);
+      grid.appendChild(card);
+    });
   }
 
   function renderCourses(cfg) {
@@ -76,57 +109,115 @@
 
     grid.innerHTML = '';
     var currentVal = select.value;
-    select.innerHTML = '<option value="">Seleccione o curso...</option>';
+    select.innerHTML = '<option value="">Seleccione o nível...</option>';
 
     (cfg.cursos || []).forEach(function (curso) {
-      // Popular select
       var opt = document.createElement('option');
       opt.value = curso.nome;
-      opt.textContent = curso.nome;
+      opt.textContent = curso.nome + (curso.taxaInscricao ? ' (Inscrição: ' + curso.taxaInscricao + ')' : '');
       select.appendChild(opt);
 
-      // Criar card
       var card = document.createElement('article');
-      card.className = 'bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between';
+      card.className = 'bg-white rounded-2xl border-2 border-slate-200/90 hover:border-gold-500 p-6 sm:p-8 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between';
 
       var top = document.createElement('div');
-      top.className = 'space-y-3';
+      top.className = 'space-y-4';
 
+      var headRow = document.createElement('div');
+      headRow.className = 'flex items-center justify-between gap-2 flex-wrap';
       var cat = document.createElement('span');
       cat.className = 'inline-block px-3 py-1 rounded-full bg-gold-50 text-gold-600 border border-gold-100 text-xs font-bold';
-      cat.textContent = curso.categoria || 'Formação Teológica';
+      cat.textContent = curso.categoria || 'Formação Modular';
+      var reqBadge = document.createElement('span');
+      reqBadge.className = 'inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold';
+      reqBadge.textContent = 'Requisito: ' + (curso.requisito || 'Consultar');
+      headRow.appendChild(cat);
+      headRow.appendChild(reqBadge);
 
       var title = document.createElement('h3');
-      title.className = 'font-institutional text-lg font-bold text-navy-900';
+      title.className = 'font-institutional text-2xl font-bold text-navy-900';
       title.textContent = curso.nome;
 
       var desc = document.createElement('p');
       desc.className = 'text-sm text-slate-600 leading-relaxed';
       desc.textContent = curso.resumo || '';
 
-      top.appendChild(cat);
+      // Caixa de Taxas e Durações
+      var specs = document.createElement('div');
+      specs.className = 'rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2.5 text-xs sm:text-sm';
+
+      var feeRow = document.createElement('div');
+      feeRow.className = 'grid grid-cols-2 gap-3 pb-2.5 border-b border-slate-200';
+
+      var inscBox = document.createElement('div');
+      var inscLbl = document.createElement('p');
+      inscLbl.className = 'text-[11px] uppercase font-bold text-slate-500';
+      inscLbl.textContent = 'Taxa de Inscrição';
+      var inscVal = document.createElement('p');
+      inscVal.className = 'text-lg font-extrabold text-navy-900';
+      inscVal.textContent = curso.taxaInscricao || '—';
+      inscBox.appendChild(inscLbl);
+      inscBox.appendChild(inscVal);
+
+      var mensBox = document.createElement('div');
+      var mensLbl = document.createElement('p');
+      mensLbl.className = 'text-[11px] uppercase font-bold text-slate-500';
+      mensLbl.textContent = 'Mensalidade';
+      var mensVal = document.createElement('p');
+      mensVal.className = 'text-lg font-extrabold text-gold-600';
+      mensVal.textContent = (curso.mensalidade || '—') + '/mês';
+      mensBox.appendChild(mensLbl);
+      mensBox.appendChild(mensVal);
+
+      feeRow.appendChild(inscBox);
+      feeRow.appendChild(mensBox);
+
+      var durLine = document.createElement('p');
+      durLine.className = 'text-xs text-slate-700';
+      durLine.textContent = '• Duração: ' + (curso.duracaoResumo || 'Conforme período');
+
+      var modLine = document.createElement('p');
+      modLine.className = 'text-xs text-slate-700';
+      modLine.textContent = '• Regime: ' + (curso.tipoEnsino || 'Modular (1 módulo por mês)');
+
+      specs.appendChild(feeRow);
+      specs.appendChild(durLine);
+      specs.appendChild(modLine);
+
+      top.appendChild(headRow);
       top.appendChild(title);
       top.appendChild(desc);
+      top.appendChild(specs);
 
       var bottom = document.createElement('div');
-      bottom.className = 'pt-5 mt-5 border-t border-slate-100 flex items-center justify-between gap-2';
+      bottom.className = 'pt-6 mt-6 border-t border-slate-100 flex items-center justify-between gap-3';
 
-      var level = document.createElement('span');
-      level.className = 'text-xs text-slate-500';
-      level.textContent = curso.nivelRecomendado || '';
+      var currBtn = document.createElement('button');
+      currBtn.type = 'button';
+      currBtn.className = 'text-xs font-bold text-slate-600 hover:text-navy-900 underline';
+      currBtn.textContent = 'Ver disciplinas';
+      currBtn.addEventListener('click', function () {
+        if (curso.id) {
+          state.activeCurriculumId = curso.id;
+          renderCurriculum(state.config);
+        }
+        var cSec = el('curriculo');
+        if (cSec) cSec.scrollIntoView({ behavior: 'smooth' });
+      });
 
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'text-xs font-bold text-navy-900 hover:text-gold-600 shrink-0';
-      btn.textContent = 'Inscrever neste curso →';
+      btn.className = 'px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold transition-colors';
+      btn.textContent = 'Inscrever no ' + curso.nome + ' →';
       btn.addEventListener('click', function () {
         select.value = curso.nome;
         clearFieldError('curso');
+        updateSelectedPlanSummary();
         var formSec = el('inscricao');
         if (formSec) formSec.scrollIntoView({ behavior: 'smooth' });
       });
 
-      bottom.appendChild(level);
+      bottom.appendChild(currBtn);
       bottom.appendChild(btn);
 
       card.appendChild(top);
@@ -137,11 +228,82 @@
     if (currentVal) select.value = currentVal;
   }
 
+  function renderCurriculum(cfg) {
+    var wrap = el('curriculumContainer');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+
+    var defaultCourses = window.IADEMO.Config.DEFAULT_PUBLIC_CONFIG.cursos;
+    var allCourses = (cfg.cursos && cfg.cursos[0] && cfg.cursos[0].curriculo && cfg.cursos[0].curriculo.length > 0)
+      ? cfg.cursos
+      : defaultCourses;
+
+    var selectedCourse = allCourses.find(function (c) { return c.id === state.activeCurriculumId; }) || allCourses[0];
+
+    // Actualizar estado visual dos botões de aba
+    document.querySelectorAll('.curr-tab-btn').forEach(function (btn) {
+      var active = btn.dataset.courseId === selectedCourse.id;
+      btn.className = active
+        ? 'curr-tab-btn px-5 py-2.5 rounded-xl bg-navy-900 text-white font-bold text-sm shadow transition-all'
+        : 'curr-tab-btn px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-sm border border-slate-200 transition-all';
+    });
+
+    var years = selectedCourse.curriculo || [];
+    wrap.className = years.length === 2
+      ? 'grid md:grid-cols-2 gap-6 max-w-4xl mx-auto'
+      : 'grid md:grid-cols-2 lg:grid-cols-3 gap-6';
+
+    years.forEach(function (yr) {
+      var card = document.createElement('div');
+      card.className = 'bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm';
+
+      var header = document.createElement('div');
+      header.className = 'bg-navy-900 text-white px-5 py-3.5 border-b-2 border-gold-500 flex items-center justify-between';
+      var hTitle = document.createElement('h3');
+      hTitle.className = 'font-bold text-sm';
+      hTitle.textContent = selectedCourse.nome + ' • ' + yr.ano;
+      header.appendChild(hTitle);
+
+      var list = document.createElement('div');
+      list.className = 'divide-y divide-slate-200/70 text-xs';
+
+      (yr.modulos || []).forEach(function (m) {
+        var row = document.createElement('div');
+        var isBreak = m.tipo === 'ferias';
+        var isGrad = m.tipo === 'graduacao';
+        row.className = 'px-4 py-2.5 flex items-center justify-between gap-2 ' +
+          (isBreak ? 'bg-slate-100/80 text-slate-400 italic' : (isGrad ? 'bg-gold-50 font-bold text-navy-900' : 'bg-white text-slate-800'));
+
+        var left = document.createElement('div');
+        left.className = 'min-w-0';
+        var monthSpan = document.createElement('span');
+        monthSpan.className = 'font-bold inline-block w-20 text-navy-900 ' + (isBreak ? '!text-slate-400' : '');
+        monthSpan.textContent = m.periodo;
+        var subjSpan = document.createElement('span');
+        subjSpan.textContent = m.disciplina;
+        left.appendChild(monthSpan);
+        left.appendChild(subjSpan);
+
+        var durBadge = document.createElement('span');
+        durBadge.className = 'text-[11px] text-slate-500 shrink-0';
+        durBadge.textContent = m.duracao;
+
+        row.appendChild(left);
+        row.appendChild(durBadge);
+        list.appendChild(row);
+      });
+
+      card.appendChild(header);
+      card.appendChild(list);
+      wrap.appendChild(card);
+    });
+  }
+
   function renderClasses(cfg) {
     var select = el('classe');
     if (!select) return;
     var currentVal = select.value;
-    select.innerHTML = '<option value="">Seleccione o seu nível...</option>';
+    select.innerHTML = '<option value="">Seleccione a sua habilitação...</option>';
 
     (cfg.classes || []).forEach(function (cl) {
       var opt = document.createElement('option');
@@ -163,13 +325,12 @@
     cardsWrap.innerHTML = '';
 
     (cfg.horarios || []).forEach(function (h, idx) {
-      // Secção informativa 4
       if (showcase) {
         var infoCard = document.createElement('div');
         infoCard.className = 'rounded-2xl border border-slate-200 bg-slate-50/70 p-6 flex items-start gap-4';
         var badge = document.createElement('div');
         badge.className = 'w-12 h-12 rounded-xl bg-navy-900 text-gold-400 font-extrabold flex items-center justify-center shrink-0 text-sm';
-        badge.textContent = idx === 0 ? 'OP. A' : 'OP. B';
+        badge.textContent = idx === 0 ? 'PER. A' : 'PER. B';
         var txtWrap = document.createElement('div');
         var hTitle = document.createElement('h3');
         hTitle.className = 'font-bold text-lg text-navy-900';
@@ -188,7 +349,6 @@
         showcase.appendChild(infoCard);
       }
 
-      // Card seleccionável no formulário
       var cardBtn = document.createElement('div');
       cardBtn.setAttribute('role', 'radio');
       cardBtn.setAttribute('aria-checked', hiddenInput.value === h.valor ? 'true' : 'false');
@@ -200,16 +360,20 @@
       var left = document.createElement('div');
       var optTag = document.createElement('span');
       optTag.className = 'text-[11px] font-extrabold uppercase tracking-wider text-gold-600';
-      optTag.textContent = 'Opção ' + String.fromCharCode(65 + idx);
+      optTag.textContent = 'Período ' + String.fromCharCode(65 + idx);
       var cTitle = document.createElement('p');
       cTitle.className = 'font-bold text-navy-900 text-base mt-0.5';
       cTitle.textContent = h.titulo;
       var cTime = document.createElement('p');
-      cTime.className = 'text-sm text-slate-700 font-medium mt-0.5';
+      cTime.className = 'text-sm text-slate-700 font-semibold mt-0.5';
       cTime.textContent = h.periodo;
+      var cSub = document.createElement('p');
+      cSub.className = 'text-[11px] text-slate-500 mt-1';
+      cSub.textContent = h.detalhe || '';
       left.appendChild(optTag);
       left.appendChild(cTitle);
       left.appendChild(cTime);
+      left.appendChild(cSub);
 
       var indicator = document.createElement('span');
       indicator.className = 'schedule-check w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold shrink-0 mt-1';
@@ -233,6 +397,7 @@
           }
         });
         clearFieldError('horario');
+        updateSelectedPlanSummary();
       }
 
       cardBtn.addEventListener('click', selectThisSchedule);
@@ -245,6 +410,25 @@
 
       cardsWrap.appendChild(cardBtn);
     });
+  }
+
+  function updateSelectedPlanSummary() {
+    var box = el('selectedPlanSummary');
+    if (!box) return;
+    var cursoVal = el('curso') ? el('curso').value : '';
+    var horarioVal = el('horario') ? el('horario').value : '';
+
+    if (!cursoVal) {
+      box.classList.add('hidden');
+      return;
+    }
+
+    var meta = window.IADEMO.Config.resolveCourseAcademicMeta(cursoVal, horarioVal, state.config);
+    el('sumRequisito').textContent = meta.requisito;
+    el('sumDuracao').textContent = meta.duracao;
+    el('sumTaxaInscricao').textContent = meta.taxaInscricao;
+    el('sumMensalidade').textContent = meta.mensalidade + '/mês';
+    box.classList.remove('hidden');
   }
 
   function renderFaq(cfg) {
@@ -336,6 +520,7 @@
 
   function presentSuccessScreen(regData) {
     state.lastConfirmedRegistration = regData;
+    var meta = window.IADEMO.Config.resolveCourseAcademicMeta(regData.curso, regData.horario, state.config);
 
     el('resIdInscricao').textContent = regData.idInscricao;
     el('resDataHora').textContent = 'Registado em: ' + (regData.dataInscricao || new Date().toLocaleString('pt-PT'));
@@ -344,15 +529,16 @@
     if (regData.telefone) contacts.push(window.IADEMO.Validators.formatMozPhoneDisplay(regData.telefone));
     if (regData.email) contacts.push(regData.email);
     el('resContacto').textContent = contacts.join(' • ') || '—';
-    el('resCurso').textContent = regData.curso;
+    el('resCurso').textContent = regData.curso + ' (' + meta.duracao + ')';
     el('resHorario').textContent = regData.horario;
+    el('resTaxas').textContent = 'Inscrição: ' + meta.taxaInscricao + '  •  Mensalidade: ' + meta.mensalidade + '/mês';
 
     var emailNotice = el('resEmailNotice');
     if (regData.email) {
       if (regData.estadoEmail === 'ENVIADO') {
-        emailNotice.textContent = 'Enviámos também uma cópia deste comprovativo para o email ' + regData.email + '.';
+        emailNotice.textContent = 'Enviámos também uma cópia deste recibo oficial para o email ' + regData.email + '.';
       } else {
-        emailNotice.textContent = 'A sua inscrição está segura e registada. Caso o email demore a chegar, utilize o comprovativo em PDF descarregado abaixo.';
+        emailNotice.textContent = 'A sua inscrição está segura e registada. Descarregue ou imprima abaixo o seu recibo oficial em PDF.';
       }
       emailNotice.classList.remove('hidden');
     } else {
@@ -371,7 +557,6 @@
     el('successCard').classList.remove('hidden');
     el('inscricao').scrollIntoView({ behavior: 'smooth' });
 
-    // Download imediato automático do PDF oficial
     try {
       window.IADEMO.PdfManager.downloadReceipt(regData, state.config);
     } catch (pdfErr) {
@@ -395,15 +580,27 @@
       });
     }
 
-    // Limpeza de erro ao interagir com campos
+    // Abas do Currículo
+    document.querySelectorAll('.curr-tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.activeCurriculumId = btn.dataset.courseId;
+        renderCurriculum(state.config);
+      });
+    });
+
     ['nomeCompleto', 'sexo', 'idade', 'classe', 'telefone', 'email', 'curso', 'consentimento'].forEach(function (f) {
       var input = el(f);
       if (!input) return;
       input.addEventListener('input', function () { clearFieldError(f); });
-      input.addEventListener('change', function () { clearFieldError(f); });
+      input.addEventListener('change', function () {
+        clearFieldError(f);
+        if (f === 'curso' || f === 'classe') {
+          clearFieldError('curso');
+          updateSelectedPlanSummary();
+        }
+      });
     });
 
-    // Submissão do formulário
     var form = el('registrationForm');
     if (form) {
       form.addEventListener('submit', function (ev) {
@@ -447,7 +644,6 @@
       });
     }
 
-    // Botões de PDF & Nova Inscrição
     el('downloadPdfAgainBtn').addEventListener('click', function () {
       if (state.lastConfirmedRegistration) {
         window.IADEMO.PdfManager.downloadReceipt(state.lastConfirmedRegistration, state.config);
@@ -465,6 +661,7 @@
       el('registrationForm').reset();
       el('horario').value = '';
       renderSchedules(state.config);
+      updateSelectedPlanSummary();
       clearAllErrors();
       el('successCard').classList.add('hidden');
       el('registrationFormCard').classList.remove('hidden');
@@ -474,10 +671,13 @@
 
   function renderAll() {
     renderInstitutionalTexts(state.config);
+    renderLeadership(state.config);
     renderCourses(state.config);
+    renderCurriculum(state.config);
     renderClasses(state.config);
     renderSchedules(state.config);
     renderFaq(state.config);
+    updateSelectedPlanSummary();
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -486,7 +686,6 @@
     renderAll();
     bindEvents();
 
-    // Sincronizar configuração dinâmica vinda da folha CONFIGURACOES
     window.IADEMO.RegistrationController.loadPublicConfiguration().then(function (result) {
       if (result && result.config) {
         state.config = result.config;

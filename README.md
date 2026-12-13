@@ -1,6 +1,6 @@
-# Plataforma de Inscrições — Formação Teológica IADEMO
+# Plataforma Oficial de Inscrições — Escola Bíblica Salvação de Cristo (IADEMO)
 
-Aplicação web institucional completa (Portal Público de Inscrições, Geração de Comprovativos PDF, Integração WhatsApp `+258 84 360 8914`, Confirmações por Email, Painel do Administrador e Backend Google Apps Script + Google Sheets), construída com **Arquitectura Limpa** e **Sistema de 16 Agent Skills**.
+Aplicação web institucional da **Escola Bíblica Salvação de Cristo** (*Departamento de Formação e Estudos — IADEMO — Igreja Amor de Deus em Moçambique*), com Portal Público, Currículo Escolar Modular (2027–2029), Recibo PDF estilo moderno (Starlink / Claude AI) assinado digitalmente pelo Secretário Geral (**Lázar Muchanga**), Integração WhatsApp `+258 84 360 8914`, Painel do Administrador e Backend Google Apps Script + Google Sheets.
 
 - **Portal Oficial de Inscrições (Público):** https://app-iademo-formacao-teologica.github.io
 - **Painel da Secretaria / Administrador:** https://app-iademo-formacao-teologica.github.io/admin

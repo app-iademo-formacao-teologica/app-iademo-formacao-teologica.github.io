@@ -152,8 +152,10 @@ def build_public_config(settings: dict) -> dict:
     return {
         "instituicao": {
             "sigla": settings.get("SIGLA_IGREJA", "IADEMO"),
-            "nomeIgreja": settings.get("NOME_IGREJA", "IADEMO — Igreja Assembleia de Deus em Moçambique"),
-            "departamento": settings.get("NOME_DEPARTAMENTO", "Departamento de Formação Teológica"),
+            "nomeIgreja": settings.get("NOME_IGREJA", "IADEMO — Igreja Amor de Deus em Moçambique"),
+            "departamento": settings.get("NOME_DEPARTAMENTO", "Departamento de Formação e Estudos"),
+            "escola": settings.get("NOME_ESCOLA", "Escola Bíblica Salvação de Cristo"),
+            "secretarioGeral": settings.get("SECRETARIO_GERAL", "Lázar Muchanga"),
             "anoReferencia": int(settings.get("ANO_REFERENCIA") or dt.date.today().year),
             "whatsappSecretaria": wa,
             "whatsappFormatado": format_moz_phone_display(wa),
@@ -227,11 +229,14 @@ def validate_registration(payload: dict, pub_cfg: dict) -> tuple[bool, dict, dic
 
     curso = clean_text(payload.get("curso"))
     if not curso or (pub_cfg["cursos"] and curso not in pub_cfg["cursos"]):
-        errors["curso"] = "Seleccione o curso pretendido."
+        errors["curso"] = "Seleccione o curso / nível pretendido."
+
+    if "curso" not in errors and "classe" not in errors and curso in ("Ensino Médio", "Ensino Medio") and classe == "Até 8.ª Classe":
+        errors["curso"] = "Para o Ensino Médio é exigido o requisito mínimo da 9.ª Classe concluída. Seleccione o Ensino Básico ou actualize a sua classe."
 
     horario = clean_text(payload.get("horario"))
     if not horario or (pub_cfg["horarios"] and horario not in pub_cfg["horarios"]):
-        errors["horario"] = "Seleccione um horário."
+        errors["horario"] = "Seleccione um período / horário."
 
     consent = payload.get("consentimento") in (True, "true", "SIM")
     if not consent:

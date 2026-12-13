@@ -6,13 +6,23 @@
   },
   {
     "CHAVE": "NOME_IGREJA",
-    "VALOR": "IADEMO — Igreja Assembleia de Deus em Moçambique",
-    "DESCRICAO": "Nome oficial da Igreja (editável pela direcção)"
+    "VALOR": "IADEMO — Igreja Amor de Deus em Moçambique",
+    "DESCRICAO": "Nome oficial da Igreja"
   },
   {
     "CHAVE": "NOME_DEPARTAMENTO",
-    "VALOR": "Departamento de Formação Teológica",
-    "DESCRICAO": "Nome do departamento responsável pelos cursos"
+    "VALOR": "Departamento de Formação e Estudos",
+    "DESCRICAO": "Departamento oficial responsável pela Escola Bíblica"
+  },
+  {
+    "CHAVE": "NOME_ESCOLA",
+    "VALOR": "Escola Bíblica Salvação de Cristo",
+    "DESCRICAO": "Designação oficial da Escola Bíblica da IADEMO"
+  },
+  {
+    "CHAVE": "SECRETARIO_GERAL",
+    "VALOR": "Lázar Muchanga",
+    "DESCRICAO": "Nome do Secretário Geral que assina digitalmente os comprovativos PDF"
   },
   {
     "CHAVE": "ANO_REFERENCIA",
@@ -36,13 +46,13 @@
   },
   {
     "CHAVE": "MENSAGEM_ENCERRAMENTO",
-    "VALOR": "As inscrições para o presente ciclo de Formação Teológica encontram-se encerradas no momento. Para informações sobre a próxima turma, contacte a Secretaria pelo WhatsApp +258 84 360 8914.",
+    "VALOR": "As inscrições para a Escola Bíblica Salvação de Cristo (IADEMO) encontram-se encerradas no momento. Para informações sobre o próximo ciclo, contacte a Secretaria Geral pelo WhatsApp +258 84 360 8914.",
     "DESCRICAO": "Texto apresentado quando as inscrições estão encerradas"
   },
   {
     "CHAVE": "WHATSAPP_SECRETARIA",
     "VALOR": "+258843608914",
-    "DESCRICAO": "Número oficial de WhatsApp da Secretaria (+258)"
+    "DESCRICAO": "Número oficial de WhatsApp da Secretaria Geral (+258)"
   },
   {
     "CHAVE": "EMAIL_INSTITUCIONAL_PUBLICO",
@@ -57,31 +67,31 @@
   {
     "CHAVE": "SEND_AS_ALIAS",
     "VALOR": "",
-    "DESCRICAO": "Alias institucional verificado no Gmail (ex.: inscricoes@iademo.org ou formacao.iademo@gmail.com) para ocultar totalmente a conta técnica no cabeçalho From"
+    "DESCRICAO": "Alias institucional verificado no Gmail (ex.: escola@iademo.org) para ocultar a conta técnica no cabeçalho From"
   },
   {
     "CHAVE": "NOME_REMETENTE_EMAIL",
-    "VALOR": "IADEMO | Formação Teológica",
+    "VALOR": "IADEMO | Escola Bíblica Salvação de Cristo",
     "DESCRICAO": "Nome institucional apresentado como remetente dos emails"
   },
   {
     "CHAVE": "CURSOS_DISPONIVEIS",
-    "VALOR": "Teologia Básica | Introdução Bíblica | Liderança Cristã | Homilética e Pregação | Panorama do Antigo Testamento | Panorama do Novo Testamento",
-    "DESCRICAO": "Lista de cursos disponíveis separados por |"
+    "VALOR": "Ensino Básico | Ensino Médio",
+    "DESCRICAO": "Níveis/cursos oficiais da Escola Bíblica Salvação de Cristo separados por |"
   },
   {
     "CHAVE": "CLASSES_DISPONIVEIS",
-    "VALOR": "7.ª a 10.ª Classe | 11.ª a 12.ª Classe | Ensino Técnico/Superior | Membro Novo / Catecúmeno | Obreiro / Líder | Outro",
-    "DESCRICAO": "Lista de níveis académicos/eclesiásticos separados por |"
+    "VALOR": "Até 8.ª Classe | 9.ª Classe | 10.ª a 12.ª Classe | Ensino Técnico / Médio | Ensino Superior | Outro (Obreiro / Formação Eclesiástica)",
+    "DESCRICAO": "Habilitações académicas/eclesiásticas separadas por |"
   },
   {
     "CHAVE": "HORARIOS_DISPONIVEIS",
-    "VALOR": "Meio da semana (18h00 às 20h00) | Final de semana (Sábados a partir das 08h00)",
-    "DESCRICAO": "Opções de horário separadas por |"
+    "VALOR": "2.ª, 4.ª e 6.ª Feiras (18h00 – 20h00) | Sábados (08h00 – 12h00)",
+    "DESCRICAO": "Períodos lectivos oficiais separados por |"
   },
   {
     "CHAVE": "TEXTO_CONFIRMACAO",
-    "VALOR": "A sua inscrição foi registada com sucesso. Aguarde informações adicionais da secretaria sobre o início das aulas. Apresente este comprovativo na secretaria da Igreja sempre que solicitado.",
+    "VALOR": "A sua inscrição na Escola Bíblica Salvação de Cristo foi registada com sucesso. A regularização da taxa regulamentar de inscrição e confirmação de turma decorre junto da Secretaria Geral. Conserve este comprovativo digital ou impresso.",
     "DESCRICAO": "Mensagem institucional impressa no rodapé dos comprovativos"
   }
 ]
